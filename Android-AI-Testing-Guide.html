@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android AI 自动化测试工具完全指南</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #0f172a;
+            --bg-card: #1e293b;
+            --bg-code: #0d1117;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .sidebar-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            opacity: 0.85;
+            margin-top: 4px;
+        }
+
+        .sidebar nav {
+            padding: 12px 0;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 8px 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: var(--primary-light);
+            background: rgba(99, 102, 241, 0.1);
+            border-left-color: var(--primary);
+        }
+
+        .sidebar nav .nav-section {
+            padding: 12px 20px 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* 主内容 */
+        .main {
+            margin-left: var(--sidebar-width);
+            padding: 0;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #042f2e 100%);
+            padding: 80px 60px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c7d2fe, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 600px;
+        }
+
+        .hero .badge-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-purple { background: rgba(99,102,241,0.2); color: var(--primary-light); border: 1px solid rgba(99,102,241,0.3); }
+        .badge-blue { background: rgba(14,165,233,0.2); color: var(--secondary); border: 1px solid rgba(14,165,233,0.3); }
+        .badge-green { background: rgba(16,185,129,0.2); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+        .badge-amber { background: rgba(245,158,11,0.2); color: var(--accent); border: 1px solid rgba(245,158,11,0.3); }
+
+        /* 内容区域 */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 60px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin: 32px 0 16px;
+        }
+
+        h4 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin: 24px 0 12px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: var(--text);
+        }
+
+        /* 工具卡片 */
+        .tool-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 32px;
+            transition: border-color 0.3s;
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+        }
+
+        .tool-card .card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .tool-card .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .tool-card .card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .tool-card .card-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .tool-card .card-desc {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        /* 特性列表 */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: start;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* 代码块 */
+        pre {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        pre .lang-label {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.05);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        code {
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* 内联代码 */
+        p code, li code, td code {
+            background: rgba(99,102,241,0.15);
+            color: var(--primary-light);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        /* 语法高亮 */
+        .kw { color: #c678dd; }
+        .str { color: #98c379; }
+        .cm { color: #5c6370; font-style: italic; }
+        .fn { color: #61afef; }
+        .num { color: #d19a66; }
+        .op { color: #56b6c2; }
+        .var { color: #e06c75; }
+        .tag { color: #e06c75; }
+        .attr { color: #d19a66; }
+        .type { color: #e5c07b; }
+
+        /* 表格 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        th {
+            background: rgba(99,102,241,0.15);
+            color: var(--primary-light);
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* 列表 */
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        /* 提示框 */
+        .tip {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .tip-title {
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 6px;
+        }
+
+        .warning {
+            background: rgba(245,158,11,0.1);
+            border: 1px solid rgba(245,158,11,0.3);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        .warning-title {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .danger-box {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            border-left: 4px solid var(--danger);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+
+        /* 决策树 */
+        .decision-tree {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            font-family: monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* 金字塔 */
+        .pyramid {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .pyramid-level {
+            margin: 4px auto;
+            padding: 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        .pyramid-level:hover {
+            transform: scale(1.02);
+        }
+
+        .py-1 { width: 30%; background: linear-gradient(135deg, #ef4444, #f97316); }
+        .py-2 { width: 45%; background: linear-gradient(135deg, #f59e0b, #eab308); }
+        .py-3 { width: 60%; background: linear-gradient(135deg, #10b981, #34d399); }
+        .py-4 { width: 80%; background: linear-gradient(135deg, #6366f1, #818cf8); }
+
+        /* 对比表格 */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+
+        .comp-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comp-card h4 {
+            margin-top: 0;
+            color: var(--primary-light);
+        }
+
+        .comp-card .price {
+            font-size: 13px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        /* 阶段时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid var(--bg);
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-q {
+            padding: 16px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #f1f5f9;
+        }
+
+        .faq-q:hover {
+            background: rgba(99,102,241,0.05);
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-light);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .faq-q::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-a {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .faq-item.open .faq-a {
+            padding: 0 20px 16px;
+            max-height: 500px;
+        }
+
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+            transition: opacity 0.3s;
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        /* 移动端菜单按钮 */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .hero {
+                padding: 60px 24px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+
+        /* 打印样式 */
+        @media print {
+            .sidebar, .menu-toggle, .back-to-top {
+                display: none !important;
+            }
+            .main { margin-left: 0; }
+            .hero { background: #f8f9fa; color: #1a1a1a; padding: 30px; }
+            .hero h1 { -webkit-text-fill-color: #1a1a1a; }
+            body { background: white; color: #1a1a1a; }
+            .tool-card, .comp-card { border-color: #ddd; }
+            pre { background: #f5f5f5; border-color: #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 移动端菜单按钮 -->
+<button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+
+<!-- 侧边栏 -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>Android AI 测试指南</h2>
+        <p>v1.1 · 2026年5月</p>
+    </div>
+    <nav>
+        <div class="nav-section">概览</div>
+        <a href="#overview">工具总览与对比</a>
+
+        <div class="nav-section">Google 官方</div>
+        <a href="#firebase">Firebase Robo Test</a>
+
+        <div class="nav-section">开源工具</div>
+        <a href="#maestro">Maestro</a>
+
+        <div class="nav-section">AI 视觉测试</div>
+        <a href="#applitools">Applitools</a>
+
+        <div class="nav-section">全功能平台</div>
+        <a href="#katalon">Katalon Studio</a>
+        <a href="#testai">Test.ai</a>
+        <a href="#testim">Testim</a>
+        <a href="#mabl">Mabl</a>
+
+        <div class="nav-section">企业级方案</div>
+        <a href="#functionize">Functionize</a>
+        <a href="#saucelabs">Sauce Labs</a>
+        <a href="#autify">Autify</a>
+        <a href="#qawolf">QA Wolf</a>
+        <a href="#virtuoso">Virtuoso</a>
+        <a href="#kobiton">Kobiton</a>
+
+        <div class="nav-section">开源/免费 AI</div>
+        <a href="#opensource-ai">免费 AI 测试工具</a>
+
+        <div class="nav-section">方案设计</div>
+        <a href="#testing-plan">综合测试方案</a>
+        <a href="#decision-tree">工具选型决策树</a>
+        <a href="#best-practices">最佳实践</a>
+        <a href="#faq">常见问题</a>
+        <div class="nav-section">前沿</div>
+        <a href="#benchmark-leaderboard">AI 测试代理排行榜</a>
+    </nav>
+</aside>
+
+<!-- 主内容 -->
+<div class="main">
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Android AI 自动化测试<br>工具完全指南</h1>
+        <p>详细介绍 15+ 款主流 AI 驱动的 Android 测试工具，包含安装配置、代码示例、CI/CD 集成和完整测试方案。</p>
+        <div class="badge-row">
+            <span class="badge badge-purple">15+ 工具详解</span>
+            <span class="badge badge-blue">代码示例</span>
+            <span class="badge badge-green">CI/CD 集成</span>
+            <span class="badge badge-amber">测试方案</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- ==================== 总览 ==================== -->
+        <section id="overview">
+            <h2>一、工具总览与对比</h2>
+
+            <h3>1.1 核心对比表</h3>
+            <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>工具</th>
+                        <th>AI 能力</th>
+                        <th>价格</th>
+                        <th>学习曲线</th>
+                        <th>适用场景</th>
+                        <th>语言/框架</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Firebase Robo Test</td><td>自动探索 UI</td><td>免费额度+付费</td><td>⭐ 低</td><td>探索性测试</td><td>无需编码</td></tr>
+                    <tr><td>Maestro</td><td>AI 辅助定位</td><td>开源免费</td><td>⭐ 低</td><td>端到端测试</td><td>YAML</td></tr>
+                    <tr><td>Applitools</td><td>Visual AI</td><td>付费</td><td>⭐⭐ 中</td><td>视觉回归测试</td><td>Java/Kotlin/JS</td></tr>
+                    <tr><td>Katalon</td><td>自修复 AI</td><td>免费版+企业版</td><td>⭐⭐ 中</td><td>全流程测试</td><td>Groovy/Java</td></tr>
+                    <tr><td>Test.ai</td><td>ML 元素识别</td><td>付费</td><td>⭐⭐ 中</td><td>UI 测试</td><td>Python/Java</td></tr>
+                    <tr><td>Testim</td><td>AI 定位器</td><td>付费</td><td>⭐⭐ 中</td><td>端到端测试</td><td>JavaScript</td></tr>
+                    <tr><td>Mabl</td><td>AI 自修复</td><td>付费</td><td>⭐ 低</td><td>低代码测试</td><td>低代码</td></tr>
+                    <tr><td>Functionize</td><td>NLP+ML</td><td>企业付费</td><td>⭐⭐⭐ 高</td><td>企业级测试</td><td>自然语言</td></tr>
+                    <tr><td>Sauce Labs</td><td>AI 分析</td><td>付费</td><td>⭐⭐ 中</td><td>大规模云测</td><td>多语言</td></tr>
+                    <tr><td>Autify</td><td>AI 自修复</td><td>付费</td><td>⭐ 低</td><td>无代码测试</td><td>无代码</td></tr>
+                    <tr><td>QA Wolf</td><td>AI 生成测试</td><td>服务制</td><td>⭐ 低</td><td>全托管测试</td><td>Playwright</td></tr>
+                    <tr><td>Virtuoso</td><td>NLP 驱动</td><td>付费</td><td>⭐ 低</td><td>自然语言测试</td><td>自然语言</td></tr>
+                    <tr><td>Kobiton</td><td>AI 真机测试</td><td>付费</td><td>⭐⭐ 中</td><td>真机兼容性</td><td>多语言</td></tr>
+                </tbody>
+            </table>
+            </div>
+
+            <h3>1.2 AI 能力分类</h3>
+            <div class="comparison-grid">
+                <div class="comp-card">
+                    <h4>👁️ 视觉 AI</h4>
+                    <p>像人眼一样理解 UI，检测视觉差异</p>
+                    <p style="color:var(--primary-light); font-weight:600;">Applitools, Kobiton</p>
+                </div>
+                <div class="comp-card">
+                    <h4>🔧 自修复 AI</h4>
+                    <p>元素变化后自动修复定位策略</p>
+                    <p style="color:var(--primary-light); font-weight:600;">Katalon, Mabl, Autify, Testim</p>
+                </div>
+                <div class="comp-card">
+                    <h4>🧠 ML 元素识别</h4>
+                    <p>通过计算机视觉识别 UI 元素</p>
+                    <p style="color:var(--primary-light); font-weight:600;">Test.ai</p>
+                </div>
+                <div class="comp-card">
+                    <h4>💬 NLP 驱动</h4>
+                    <p>自然语言描述测试步骤</p>
+                    <p style="color:var(--primary-light); font-weight:600;">Functionize, Virtuoso</p>
+                </div>
+                <div class="comp-card">
+                    <h4>🔍 AI 探索测试</h4>
+                    <p>自动爬取 UI 发现问题</p>
+                    <p style="color:var(--primary-light); font-weight:600;">Firebase Robo Test</p>
+                </div>
+                <div class="comp-card">
+                    <h4>⚡ AI 生成测试</h4>
+                    <p>AI 自动创建测试用例</p>
+                    <p style="color:var(--primary-light); font-weight:600;">QA Wolf</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== Firebase ==================== -->
+        <section id="firebase">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ff9800, #f44336);">🔥</div>
+                    <div>
+                        <div class="card-title">Firebase Test Lab + Robo Test</div>
+                        <div class="card-subtitle">Google 官方 · AI 自动探索测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">Firebase Test Lab 是 Google 官方提供的云端测试基础设施。其中 Robo Test 是一个 AI 驱动的自动探索性测试工具，无需编写任何测试脚本，AI 会自动爬取应用的 UI 界面，发现崩溃和异常。</p>
+                <div class="features">
+                    <div class="feature-item">AI 自动探索 UI 路径</div>
+                    <div class="feature-item">智能表单填写</div>
+                    <div class="feature-item">崩溃和 ANR 自动检测</div>
+                    <div class="feature-item">测试截图和录屏</div>
+                    <div class="feature-item">性能指标收集</div>
+                    <div class="feature-item">每天 15 次免费虚拟设备测试</div>
+                </div>
+            </div>
+
+            <h3>2.1 环境搭建</h3>
+            <pre><code><span class="cm"># 安装 Google Cloud SDK</span>
+curl https://sdk.cloud.google.com | bash
+exec -l $SHELL
+
+<span class="cm"># 初始化并登录</span>
+gcloud init
+gcloud auth login
+
+<span class="cm"># 安装 Firebase CLI</span>
+npm install -g firebase-tools
+firebase login</code><span class="lang-label">bash</span></pre>
+
+            <h3>2.2 gcloud CLI 执行测试</h3>
+            <pre><code><span class="cm"># 基础 Robo 测试</span>
+gcloud firebase test android run \
+  --type robo \
+  --app app/build/outputs/apk/debug/app-debug.apk \
+  --device model=Pixel6,version=33,locale=zh_CN,orientation=portrait \
+  --timeout 300s
+
+<span class="cm"># 多设备并行测试</span>
+gcloud firebase test android run \
+  --type robo \
+  --app app-debug.apk \
+  --device model=Pixel6,version=33 \
+  --device model=Pixel7,version=34 \
+  --device model=oriole,version=31 \
+  --timeout 600s \
+  --results-dir my-test-results</code><span class="lang-label">bash</span></pre>
+
+            <h3>2.3 Robo 引导脚本</h3>
+            <pre><code>{
+  <span class="str">"steps"</span>: [
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_CLICKED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/login_button"</span>
+      }]
+    },
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_TEXT_CHANGED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/username_input"</span>
+      }],
+      <span class="str">"replacementText"</span>: <span class="str">"testuser@example.com"</span>
+    },
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_TEXT_CHANGED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/password_input"</span>
+      }],
+      <span class="str">"replacementText"</span>: <span class="str">"TestPass123!"</span>
+    },
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_CLICKED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/submit_button"</span>
+      }]
+    }
+  ]
+}</code><span class="lang-label">JSON</span></pre>
+
+            <h3>2.4 CI/CD 集成 (GitHub Actions)</h3>
+            <pre><code><span class="cm"># .github/workflows/firebase-test.yml</span>
+<span class="tag">name</span>: Firebase Robo Test
+<span class="tag">on</span>:
+  <span class="tag">push</span>:
+    <span class="tag">branches</span>: [main, develop]
+
+<span class="tag">jobs</span>:
+  <span class="tag">robo-test</span>:
+    <span class="tag">runs-on</span>: ubuntu-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">uses</span>: actions/checkout@v4
+
+      - <span class="tag">name</span>: Build Debug APK
+        <span class="tag">run</span>: ./gradlew assembleDebug
+
+      - <span class="tag">name</span>: Authenticate to Google Cloud
+        <span class="tag">uses</span>: google-github-actions/auth@v2
+        <span class="tag">with</span>:
+          <span class="tag">credentials_json</span>: ${{ secrets.GCP_SA_KEY }}
+
+      - <span class="tag">name</span>: Run Robo Test
+        <span class="tag">run</span>: |
+          gcloud firebase test android run \
+            --type robo \
+            --app app/build/outputs/apk/debug/app-debug.apk \
+            --device model=Pixel6,version=33,locale=zh_CN \
+            --timeout 300s</code><span class="lang-label">YAML</span></pre>
+        </section>
+
+        <!-- ==================== Maestro ==================== -->
+        <section id="maestro">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">M</div>
+                    <div>
+                        <div class="card-title">Maestro</div>
+                        <div class="card-subtitle">开源 · YAML 声明式 · AI 辅助定位</div>
+                    </div>
+                </div>
+                <p class="card-desc">Maestro 是一个开源的移动端 UI 测试框架，使用简单的 YAML 语法描述测试流程。内置 AI 辅助的元素定位，对 UI 变化有很好的容错能力，是目前最易上手的移动测试工具之一。</p>
+                <div class="features">
+                    <div class="feature-item">YAML 声明式语法</div>
+                    <div class="feature-item">AI 智能元素定位</div>
+                    <div class="feature-item">内置智能等待机制</div>
+                    <div class="feature-item">跨平台 Android/iOS</div>
+                    <div class="feature-item">热重载开发模式</div>
+                    <div class="feature-item">完全开源免费</div>
+                </div>
+            </div>
+
+            <h3>3.1 安装</h3>
+            <pre><code><span class="cm"># macOS 安装</span>
+curl -fsSL <span class="str">"https://get.maestro.mobile.dev"</span> | bash
+
+<span class="cm"># 验证</span>
+maestro --version
+
+<span class="cm"># 确保 ADB 设备就绪</span>
+adb devices</code><span class="lang-label">bash</span></pre>
+
+            <h3>3.2 基础测试流程</h3>
+            <pre><code><span class="cm"># tests/login_test.yaml</span>
+<span class="tag">appId</span>: com.example.myapp
+
+---
+
+<span class="cm"># 启动应用</span>
+- <span class="tag">launchApp</span>
+
+<span class="cm"># 等待主页加载</span>
+- <span class="tag">assertVisible</span>: <span class="str">"欢迎"</span>
+
+<span class="cm"># 点击登录按钮</span>
+- <span class="tag">tapOn</span>: <span class="str">"登录"</span>
+
+<span class="cm"># 输入用户名</span>
+- <span class="tag">tapOn</span>:
+    <span class="tag">id</span>: <span class="str">"username_input"</span>
+- <span class="tag">inputText</span>: <span class="str">"testuser@example.com"</span>
+
+<span class="cm"># 输入密码</span>
+- <span class="tag">tapOn</span>:
+    <span class="tag">id</span>: <span class="str">"password_input"</span>
+- <span class="tag">inputText</span>: <span class="str">"TestPass123!"</span>
+
+<span class="cm"># 隐藏键盘并提交</span>
+- <span class="tag">hideKeyboard</span>
+- <span class="tag">tapOn</span>: <span class="str">"提交"</span>
+
+<span class="cm"># 验证登录成功</span>
+- <span class="tag">assertVisible</span>: <span class="str">"首页"</span></code><span class="lang-label">YAML</span></pre>
+
+            <h3>3.3 高级：商品搜索购买流程</h3>
+            <pre><code><span class="tag">appId</span>: com.example.myapp
+---
+
+- <span class="tag">launchApp</span>
+- <span class="tag">assertVisible</span>: <span class="str">"首页"</span>
+
+<span class="cm"># 搜索商品</span>
+- <span class="tag">tapOn</span>:
+    <span class="tag">id</span>: <span class="str">"search_bar"</span>
+- <span class="tag">inputText</span>: <span class="str">"蓝牙耳机"</span>
+- <span class="tag">pressKey</span>: Enter
+
+<span class="cm"># 等待搜索结果</span>
+- <span class="tag">assertVisible</span>:
+    <span class="tag">text</span>: <span class="str">".*蓝牙耳机.*"</span>
+    <span class="tag">regex</span>: <span class="kw">true</span>
+
+<span class="cm"># 选择第一个商品</span>
+- <span class="tag">tapOn</span>:
+    <span class="tag">index</span>: <span class="num">0</span>
+    <span class="tag">below</span>: <span class="str">"搜索结果"</span>
+
+<span class="cm"># 加入购物车</span>
+- <span class="tag">tapOn</span>: <span class="str">"加入购物车"</span>
+
+<span class="cm"># 处理规格弹窗</span>
+- <span class="tag">runFlow</span>:
+    <span class="tag">when</span>:
+      <span class="tag">visible</span>: <span class="str">"请选择规格"</span>
+    <span class="tag">commands</span>:
+      - <span class="tag">tapOn</span>: <span class="str">"黑色"</span>
+      - <span class="tag">tapOn</span>: <span class="str">"确认"</span>
+
+<span class="cm"># 截图保存</span>
+- <span class="tag">takeScreenshot</span>: <span class="str">"cart_screenshot"</span></code><span class="lang-label">YAML</span></pre>
+
+            <h3>3.4 条件执行与循环</h3>
+            <pre><code><span class="tag">appId</span>: com.example.myapp
+---
+
+- <span class="tag">launchApp</span>
+
+<span class="cm"># 处理权限弹窗</span>
+- <span class="tag">runFlow</span>:
+    <span class="tag">when</span>:
+      <span class="tag">visible</span>: <span class="str">"允许"</span>
+    <span class="tag">commands</span>:
+      - <span class="tag">tapOn</span>: <span class="str">"允许"</span>
+
+<span class="cm"># 处理引导页（滑动3次）</span>
+- <span class="tag">repeat</span>:
+    <span class="tag">times</span>: <span class="num">3</span>
+    <span class="tag">commands</span>:
+      - <span class="tag">swipeLeft</span>
+
+<span class="cm"># 条件登录</span>
+- <span class="tag">runFlow</span>:
+    <span class="tag">when</span>:
+      <span class="tag">visible</span>: <span class="str">"登录"</span>
+    <span class="tag">commands</span>:
+      - <span class="tag">tapOn</span>: <span class="str">"登录"</span>
+      - <span class="tag">tapOn</span>: { <span class="tag">id</span>: <span class="str">"username_input"</span> }
+      - <span class="tag">inputText</span>: <span class="str">"testuser@example.com"</span>
+      - <span class="tag">tapOn</span>: { <span class="tag">id</span>: <span class="str">"password_input"</span> }
+      - <span class="tag">inputText</span>: <span class="str">"TestPass123!"</span>
+      - <span class="tag">tapOn</span>: <span class="str">"提交"</span>
+
+- <span class="tag">assertVisible</span>: <span class="str">"首页"</span></code><span class="lang-label">YAML</span></pre>
+
+            <h3>3.5 运行命令</h3>
+            <pre><code><span class="cm"># 运行单个测试</span>
+maestro test tests/login_test.yaml
+
+<span class="cm"># 运行整个目录</span>
+maestro test tests/
+
+<span class="cm"># 热重载模式（开发调试）</span>
+maestro studio
+
+<span class="cm"># 生成 JUnit 报告</span>
+maestro test tests/ --format junit --output report.xml
+
+<span class="cm"># 指定设备</span>
+maestro test --device emulator-5554 tests/login_test.yaml
+
+<span class="cm"># 录制测试（交互式）</span>
+maestro record tests/recorded_test.yaml</code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <!-- ==================== Applitools ==================== -->
+        <section id="applitools">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">👁</div>
+                    <div>
+                        <div class="card-title">Applitools</div>
+                        <div class="card-subtitle">Visual AI · 视觉回归测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">Applitools 是业界领先的 AI 视觉测试平台。其核心技术 Visual AI 能像人眼一样理解 UI 界面，智能忽略无关差异，精确检测真正的视觉缺陷。</p>
+                <div class="features">
+                    <div class="feature-item">Visual AI 语义理解</div>
+                    <div class="feature-item">智能差异分析</div>
+                    <div class="feature-item">Ultrafast Grid 并行渲染</div>
+                    <div class="feature-item">Root Cause Analysis</div>
+                    <div class="feature-item">批量管理差异</div>
+                    <div class="feature-item">Espresso/Appium 支持</div>
+                </div>
+            </div>
+
+            <h3>4.1 Gradle 配置</h3>
+            <pre><code><span class="cm">// app/build.gradle</span>
+<span class="kw">dependencies</span> {
+    androidTestImplementation <span class="str">'com.applitools:eyes-android-espresso:5.+'</span>
+    androidTestImplementation <span class="str">'androidx.test.espresso:espresso-core:3.5.1'</span>
+    androidTestImplementation <span class="str">'androidx.test:runner:1.5.2'</span>
+    androidTestImplementation <span class="str">'androidx.test:rules:1.5.0'</span>
+}</code><span class="lang-label">Groovy</span></pre>
+
+            <h3>4.2 Espresso + Applitools 测试</h3>
+            <pre><code><span class="cm">// VisualRegressionTest.kt</span>
+<span class="kw">@RunWith</span>(AndroidJUnit4::<span class="kw">class</span>)
+<span class="kw">class</span> <span class="type">VisualRegressionTest</span> {
+
+    <span class="kw">@get:Rule</span>
+    <span class="kw">val</span> activityRule = ActivityScenarioRule(MainActivity::<span class="kw">class</span>.java)
+
+    <span class="kw">private lateinit var</span> eyes: <span class="type">Eyes</span>
+
+    <span class="kw">@Before</span>
+    <span class="kw">fun</span> <span class="fn">setUp</span>() {
+        eyes = <span class="type">Eyes</span>()
+        eyes.apiKey = BuildConfig.APPLITOOLS_API_KEY
+        eyes.batch = <span class="type">BatchInfo</span>(<span class="str">"Android Visual Tests"</span>)
+        eyes.matchLevel = MatchLevel.STRICT
+        eyes.open(<span class="str">"My Android App"</span>, <span class="str">"Visual Regression Test"</span>)
+    }
+
+    <span class="kw">@Test</span>
+    <span class="kw">fun</span> <span class="fn">testHomePageVisual</span>() {
+        eyes.check(<span class="str">"Home Page"</span>, Target.window())
+    }
+
+    <span class="kw">@Test</span>
+    <span class="kw">fun</span> <span class="fn">testLoginPageVisual</span>() {
+        onView(withId(R.id.login_button)).perform(click())
+        eyes.check(<span class="str">"Login Page"</span>, Target.window())
+
+        onView(withId(R.id.username_input)).perform(typeText(<span class="str">"testuser"</span>))
+        onView(withId(R.id.password_input)).perform(typeText(<span class="str">"password"</span>))
+        eyes.check(<span class="str">"Login Page - Filled"</span>, Target.window())
+    }
+
+    <span class="kw">@Test</span>
+    <span class="kw">fun</span> <span class="fn">testIgnoreDynamicRegions</span>() {
+        eyes.check(<span class="str">"Home - Ignore Dynamic"</span>,
+            Target.window()
+                .ignore(withId(R.id.timestamp_view))
+                .ignore(withId(R.id.ad_banner))
+        )
+    }
+
+    <span class="kw">@After</span>
+    <span class="kw">fun</span> <span class="fn">tearDown</span>() {
+        eyes.close()
+        eyes.abortIfNotClosed()
+    }
+}</code><span class="lang-label">Kotlin</span></pre>
+        </section>
+
+        <!-- ==================== Katalon ==================== -->
+        <section id="katalon">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #059669, #10b981);">K</div>
+                    <div>
+                        <div class="card-title">Katalon Studio</div>
+                        <div class="card-subtitle">Self-Healing AI · 全流程测试平台</div>
+                    </div>
+                </div>
+                <p class="card-desc">Katalon Studio 是全功能测试平台，内置 AI Self-Healing 技术。当 UI 元素属性变化时，AI 会自动使用备选定位策略找到元素，大幅减少维护成本。</p>
+                <div class="features">
+                    <div class="feature-item">AI Self-Healing</div>
+                    <div class="feature-item">智能等待</div>
+                    <div class="feature-item">录制回放</div>
+                    <div class="feature-item">双模式（无代码+代码）</div>
+                    <div class="feature-item">跨平台测试</div>
+                    <div class="feature-item">丰富的 CI/CD 集成</div>
+                </div>
+            </div>
+
+            <h3>5.1 Groovy 脚本示例</h3>
+            <pre><code><span class="cm">// Tests/Mobile/LoginTest.groovy</span>
+<span class="kw">import static</span> com.kms.katalon.core.testobject.ObjectRepository.findTestObject
+<span class="kw">import</span> com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords <span class="kw">as</span> Mobile
+
+<span class="cm">// 启动应用</span>
+Mobile.startApplication(<span class="str">'/path/to/app.apk'</span>, <span class="kw">false</span>)
+
+<span class="cm">// 等待主页加载</span>
+Mobile.waitForElementPresent(
+    findTestObject(<span class="str">'HomePage/welcome_text'</span>), <span class="num">30</span>
+)
+
+<span class="cm">// 点击登录</span>
+Mobile.tap(findTestObject(<span class="str">'HomePage/login_button'</span>), <span class="num">0</span>)
+
+<span class="cm">// 输入凭证</span>
+Mobile.setText(
+    findTestObject(<span class="str">'LoginPage/username_input'</span>),
+    <span class="str">'testuser@example.com'</span>, <span class="num">0</span>
+)
+Mobile.setText(
+    findTestObject(<span class="str">'LoginPage/password_input'</span>),
+    <span class="str">'TestPass123!'</span>, <span class="num">0</span>
+)
+
+<span class="cm">// 提交</span>
+Mobile.hideKeyboard()
+Mobile.tap(findTestObject(<span class="str">'LoginPage/submit_button'</span>), <span class="num">0</span>)
+
+<span class="cm">// 验证</span>
+Mobile.verifyElementText(
+    findTestObject(<span class="str">'DashboardPage/user_greeting'</span>),
+    <span class="str">'你好，testuser'</span>
+)
+
+<span class="cm">// 截图</span>
+Mobile.takeScreenshot(<span class="str">'Screenshots/login_success.png'</span>)
+Mobile.closeApplication()</code><span class="lang-label">Groovy</span></pre>
+
+            <h3>5.2 数据驱动测试</h3>
+            <pre><code><span class="cm">// Tests/Mobile/DataDrivenLogin.groovy</span>
+<span class="kw">import</span> com.kms.katalon.core.testdata.TestDataFactory
+
+TestData testData = TestDataFactory.findTestData(<span class="str">'Data Files/LoginData'</span>)
+
+<span class="kw">for</span> (<span class="kw">int</span> row = <span class="num">1</span>; row &lt;= testData.getRowNumbers(); row++) {
+    <span class="type">String</span> username = testData.getValue(<span class="str">'username'</span>, row)
+    <span class="type">String</span> password = testData.getValue(<span class="str">'password'</span>, row)
+    <span class="type">String</span> expected = testData.getValue(<span class="str">'expected_result'</span>, row)
+
+    Mobile.startApplication(<span class="str">'/path/to/app.apk'</span>, <span class="kw">false</span>)
+    Mobile.tap(findTestObject(<span class="str">'HomePage/login_button'</span>), <span class="num">0</span>)
+    Mobile.setText(findTestObject(<span class="str">'LoginPage/username_input'</span>), username, <span class="num">0</span>)
+    Mobile.setText(findTestObject(<span class="str">'LoginPage/password_input'</span>), password, <span class="num">0</span>)
+    Mobile.tap(findTestObject(<span class="str">'LoginPage/submit_button'</span>), <span class="num">0</span>)
+
+    <span class="kw">if</span> (expected == <span class="str">'success'</span>) {
+        Mobile.verifyElementPresent(
+            findTestObject(<span class="str">'DashboardPage/user_greeting'</span>), <span class="num">10</span>)
+    } <span class="kw">else</span> {
+        Mobile.verifyElementPresent(
+            findTestObject(<span class="str">'LoginPage/error_message'</span>), <span class="num">10</span>)
+    }
+
+    Mobile.closeApplication()
+}</code><span class="lang-label">Groovy</span></pre>
+        </section>
+
+        <!-- ==================== Test.ai ==================== -->
+        <section id="testai">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">AI</div>
+                    <div>
+                        <div class="card-title">Test.ai</div>
+                        <div class="card-subtitle">ML 元素识别 · 计算机视觉</div>
+                    </div>
+                </div>
+                <p class="card-desc">Test.ai 使用深度学习模型识别 UI 元素，不依赖传统选择器。通过计算机视觉理解屏幕内容，即使 UI 结构发生较大变化也能正确定位元素。</p>
+            </div>
+
+            <pre><code><span class="cm"># test_login.py</span>
+<span class="kw">from</span> appium <span class="kw">import</span> webdriver
+<span class="kw">from</span> test_ai_classifier <span class="kw">import</span> TestAiClassifier
+
+desired_caps = {
+    <span class="str">'platformName'</span>: <span class="str">'Android'</span>,
+    <span class="str">'deviceName'</span>: <span class="str">'Pixel 6'</span>,
+    <span class="str">'app'</span>: <span class="str">'/path/to/app.apk'</span>,
+    <span class="str">'automationName'</span>: <span class="str">'UiAutomator2'</span>
+}
+
+driver = webdriver.Remote(<span class="str">'http://localhost:4723/wd/hub'</span>, desired_caps)
+classifier = TestAiClassifier(driver)
+
+<span class="cm"># 使用 AI 识别元素（通过视觉分类，非 ID）</span>
+login_button = classifier.find_element(<span class="str">"login_button"</span>)
+login_button.click()
+
+username_field = classifier.find_element(<span class="str">"text_field"</span>, index=<span class="num">0</span>)
+username_field.send_keys(<span class="str">"testuser@example.com"</span>)
+
+password_field = classifier.find_element(<span class="str">"text_field"</span>, index=<span class="num">1</span>)
+password_field.send_keys(<span class="str">"TestPass123!"</span>)
+
+submit_button = classifier.find_element(<span class="str">"submit_button"</span>)
+submit_button.click()
+
+<span class="kw">assert</span> classifier.is_visible(<span class="str">"navigation_menu"</span>)
+driver.quit()</code><span class="lang-label">Python</span></pre>
+        </section>
+
+        <!-- ==================== Testim ==================== -->
+        <section id="testim">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">T</div>
+                    <div>
+                        <div class="card-title">Testim</div>
+                        <div class="card-subtitle">Smart Locators · AI 端到端测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">Testim 的 Smart Locators 技术使用机器学习为每个元素维护多个定位策略，根据可靠性动态选择最优策略。</p>
+            </div>
+
+            <pre><code><span class="cm"># 安装 CLI</span>
+npm install -g @testim/testim-cli
+
+<span class="cm"># 运行所有测试</span>
+testim --token YOUR_TOKEN --project YOUR_PROJECT_ID
+
+<span class="cm"># 运行特定套件，4 并行</span>
+testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
+  --suite <span class="str">"Login Tests"</span> --parallel <span class="num">4</span>
+
+<span class="cm"># 按标签过滤</span>
+testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
+  --label <span class="str">"smoke"</span> --label <span class="str">"android"</span></code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <!-- ==================== Mabl ==================== -->
+        <section id="mabl">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">m</div>
+                    <div>
+                        <div class="card-title">Mabl</div>
+                        <div class="card-subtitle">Auto-Healing · 低代码测试平台</div>
+                    </div>
+                </div>
+                <p class="card-desc">Mabl 是 AI 驱动的低代码测试平台，Auto-Healing 功能可在 UI 变化后自动修复测试。同时提供视觉变化检测和性能监控。</p>
+            </div>
+
+            <pre><code><span class="cm"># 安装 CLI</span>
+npm install -g @mablhq/mabl-cli
+mabl auth login
+
+<span class="cm"># 运行测试计划</span>
+mabl deployments create \
+  --environment-id ENV_ID \
+  --application-id APP_ID
+
+<span class="cm"># 运行特定标签测试</span>
+mabl deployments create \
+  --environment-id ENV_ID \
+  --labels <span class="str">"android,smoke"</span>
+
+<span class="cm"># 等待结果</span>
+mabl deployments await DEPLOYMENT_ID</code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <!-- ==================== Functionize ==================== -->
+        <section id="functionize">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #dc2626, #f97316);">F</div>
+                    <div>
+                        <div class="card-title">Functionize</div>
+                        <div class="card-subtitle">NLP + ML · 企业级 AI 测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">企业级 AI 测试平台，支持使用自然语言编写测试用例。ML 引擎可以自动理解应用行为，并在应用更新后自动适配。</p>
+            </div>
+
+            <h4>自然语言测试</h4>
+            <pre><code>测试名称：用户登录验证
+
+步骤：
+1. 打开应用
+2. 点击"登录"按钮
+3. 在用户名输入框中输入 "testuser@example.com"
+4. 在密码输入框中输入 "TestPass123!"
+5. 点击"提交"按钮
+6. 验证页面显示"欢迎回来"
+7. 验证用户头像可见
+
+预期结果：用户成功登录并进入首页</code><span class="lang-label">NLP</span></pre>
+
+            <h4>API 触发执行</h4>
+            <pre><code><span class="kw">import</span> requests
+
+response = requests.post(
+    <span class="str">"https://api.functionize.com/v1/tests/execute"</span>,
+    headers={<span class="str">"Authorization"</span>: <span class="str">f"Bearer {API_KEY}"</span>},
+    json={
+        <span class="str">"test_suite_id"</span>: <span class="str">"suite_123"</span>,
+        <span class="str">"environment"</span>: <span class="str">"staging"</span>,
+        <span class="str">"platform"</span>: <span class="str">"android"</span>,
+        <span class="str">"device"</span>: <span class="str">"Pixel 6"</span>,
+        <span class="str">"os_version"</span>: <span class="str">"13"</span>
+    }
+)
+
+execution_id = response.json()[<span class="str">"execution_id"</span>]</code><span class="lang-label">Python</span></pre>
+        </section>
+
+        <!-- ==================== Sauce Labs ==================== -->
+        <section id="saucelabs">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #e11d48, #be123c);">S</div>
+                    <div>
+                        <div class="card-title">Sauce Labs</div>
+                        <div class="card-subtitle">AI 分析 · 大规模云端测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">全球最大的云测试平台之一，提供大规模真机和模拟器测试。AI 功能主要体现在智能错误分类和失败分析。</p>
+            </div>
+
+            <h4>saucectl 配置</h4>
+            <pre><code><span class="cm"># .sauce/config.yml</span>
+<span class="tag">apiVersion</span>: v1alpha
+<span class="tag">kind</span>: espresso
+<span class="tag">sauce</span>:
+  <span class="tag">region</span>: us-west-1
+  <span class="tag">concurrency</span>: <span class="num">5</span>
+
+<span class="tag">espresso</span>:
+  <span class="tag">app</span>: app/build/outputs/apk/debug/app-debug.apk
+  <span class="tag">testApp</span>: app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+<span class="tag">suites</span>:
+  - <span class="tag">name</span>: <span class="str">"Android Smoke Tests"</span>
+    <span class="tag">devices</span>:
+      - <span class="tag">name</span>: <span class="str">"Google Pixel 6"</span>
+        <span class="tag">platformVersion</span>: <span class="str">"13"</span>
+      - <span class="tag">name</span>: <span class="str">"Samsung Galaxy S23"</span>
+        <span class="tag">platformVersion</span>: <span class="str">"13"</span>
+    <span class="tag">testOptions</span>:
+      <span class="tag">class</span>:
+        - <span class="str">"com.example.app.LoginTest"</span>
+        - <span class="str">"com.example.app.HomeTest"</span></code><span class="lang-label">YAML</span></pre>
+
+            <pre><code><span class="cm"># 安装</span>
+brew install saucectl
+
+<span class="cm"># 运行</span>
+saucectl run
+
+<span class="cm"># 指定套件</span>
+saucectl run --suite <span class="str">"Android Smoke Tests"</span></code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <!-- ==================== 其他工具简介 ==================== -->
+        <section id="autify">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">A</div>
+                    <div>
+                        <div class="card-title">Autify</div>
+                        <div class="card-subtitle">无代码 · AI 自修复</div>
+                    </div>
+                </div>
+                <p class="card-desc">无代码 AI 测试平台，让非技术人员也能创建和维护自动化测试，AI 自修复能力在业界表现优异。</p>
+            </div>
+            <pre><code><span class="cm"># 安装 CLI</span>
+npm install -g @autifyhq/autify-cli
+autify configure --token YOUR_ACCESS_TOKEN
+
+<span class="cm"># 运行测试</span>
+autify mobile test-plan run \
+  --test-plan-id PLAN_ID \
+  --build-path /path/to/app.apk \
+  --wait</code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <section id="qawolf">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #16a34a, #22c55e);">QA</div>
+                    <div>
+                        <div class="card-title">QA Wolf</div>
+                        <div class="card-subtitle">AI 全托管测试服务</div>
+                    </div>
+                </div>
+                <p class="card-desc">AI 驱动的全托管测试服务，AI 自动生成、维护和运行测试，团队只需审核结果。基于 Playwright。</p>
+            </div>
+            <div class="tip">
+                <div class="tip-title">工作流程</div>
+                <p>接入应用 → AI 分析结构 → 生成测试 → 人工审核 → 持续运行 → 结果通知 → 自动维护</p>
+            </div>
+        </section>
+
+        <section id="virtuoso">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">V</div>
+                    <div>
+                        <div class="card-title">Virtuoso</div>
+                        <div class="card-subtitle">NLP 驱动 · 自然语言测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">NLP 驱动的测试平台，用接近自然语言的方式编写测试。AI 理解测试意图，自动处理底层实现细节。</p>
+            </div>
+            <pre><code>Goal: Verify user login flow
+
+Steps:
+1. Navigate to the app
+2. Click "Login"
+3. Enter "testuser@example.com" into the email field
+4. Enter "TestPass123!" into the password field
+5. Click "Submit"
+6. Check that "Welcome back" is displayed
+7. Check that the user avatar is visible</code><span class="lang-label">NLP</span></pre>
+        </section>
+
+        <section id="kobiton">
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);">KB</div>
+                    <div>
+                        <div class="card-title">Kobiton</div>
+                        <div class="card-subtitle">AI 真机测试 · Scriptless</div>
+                    </div>
+                </div>
+                <p class="card-desc">AI 驱动的真机测试平台，Scriptless 测试功能可在真机上自动执行探索性测试。录制一次，AI 在多设备上自动适配重放。</p>
+            </div>
+            <pre><code><span class="cm"># kobiton_test.py</span>
+<span class="kw">from</span> appium <span class="kw">import</span> webdriver
+
+kobiton_caps = {
+    <span class="str">'sessionName'</span>: <span class="str">'Android AI Test'</span>,
+    <span class="str">'deviceGroup'</span>: <span class="str">'KOBITON'</span>,
+    <span class="str">'deviceName'</span>: <span class="str">'Pixel 6'</span>,
+    <span class="str">'platformName'</span>: <span class="str">'Android'</span>,
+    <span class="str">'platformVersion'</span>: <span class="str">'13'</span>,
+    <span class="str">'app'</span>: <span class="str">'kobiton-store:v1234'</span>,
+    <span class="str">'captureScreenshots'</span>: <span class="kw">True</span>
+}
+
+driver = webdriver.Remote(
+    <span class="str">'https://USER:KEY@api.kobiton.com/wd/hub'</span>,
+    kobiton_caps
+)
+
+driver.implicitly_wait(<span class="num">30</span>)
+driver.find_element_by_accessibility_id(<span class="str">'login_button'</span>).click()
+driver.find_element_by_accessibility_id(<span class="str">'username'</span>).send_keys(<span class="str">'testuser@example.com'</span>)
+driver.find_element_by_accessibility_id(<span class="str">'password'</span>).send_keys(<span class="str">'TestPass123!'</span>)
+driver.find_element_by_accessibility_id(<span class="str">'submit'</span>).click()
+
+welcome = driver.find_element_by_accessibility_id(<span class="str">'welcome_text'</span>)
+<span class="kw">assert</span> <span class="str">'欢迎'</span> <span class="kw">in</span> welcome.text
+driver.quit()</code><span class="lang-label">Python</span></pre>
+        </section>
+
+        <!-- ==================== 免费/开源 AI 测试工具 ==================== -->
+        <section id="opensource-ai">
+            <h2>十五、免费/开源 AI 自动化测试工具</h2>
+            <p>本章节聚焦于<strong>完全免费或开源</strong>的 AI 驱动测试方案，适合预算有限但希望利用 AI 能力的团队。</p>
+
+            <h3>15.1 免费/开源方案对比</h3>
+            <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>工具</th>
+                        <th>AI 能力</th>
+                        <th>开源/免费</th>
+                        <th>适用场景</th>
+                        <th>GitHub</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>FinalRun</td><td>计算机视觉 + NLP</td><td>开源（需 LLM API 费用）</td><td>全 AI 自动化测试 <strong>🏆 Benchmark 第1名 (97.4%)</strong></td><td><a href="https://github.com/final-run/finalrun-agent" style="color:var(--secondary)">finalrun-agent</a></td></tr>
+                    <tr><td>Stoat</td><td>随机模型 + 进化策略</td><td>完全开源</td><td>崩溃检测/探索测试</td><td><a href="https://github.com/tingsu/Stoat" style="color:var(--secondary)">Stoat</a></td></tr>
+                    <tr><td>Maestro</td><td>AI 辅助定位</td><td>完全开源</td><td>端到端流程测试</td><td><a href="https://github.com/mobile-dev-inc/maestro" style="color:var(--secondary)">maestro</a></td></tr>
+                    <tr><td>Firebase Robo</td><td>AI 自动探索</td><td>免费额度</td><td>探索性测试</td><td>Google 官方</td></tr>
+                </tbody>
+            </table>
+            </div>
+
+            <!-- FinalRun -->
+            <div class="tool-card" style="border-color: var(--success);">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">FR</div>
+                    <div>
+                        <div class="card-title">FinalRun</div>
+                        <div class="card-subtitle">开源 · AI 移动应用测试代理 · 计算机视觉 + NLP</div>
+                    </div>
+                </div>
+                <p class="card-desc">FinalRun 是一个开源的 AI 驱动命令行工具，用于自动化测试 Android 和 iOS 移动应用。开发者使用自然语言编写 YAML 格式的测试规范，AI 模型会在模拟器或真机上自动执行点击、滑动、输入等操作，并生成详细的测试报告。</p>
+
+                <div class="tip">
+                    <div class="tip-title">🏆 Benchmark 表现</div>
+                    <p>FinalRun 在 <strong>Android World Benchmark</strong>（116 个真实 Android 任务）上取得了 <strong>97.4%</strong> 的成功率，位居排行榜第一，使用 Gemini 3 flash + Gemini 3 flash lite 完成了 113 个任务，仅 3 个失败。<br><br>
+                    <table>
+                        <thead><tr><th>排名</th><th>工具</th><th>模型</th><th>得分</th></tr></thead>
+                        <tbody>
+                            <tr style="background:rgba(16,185,129,0.08)"><td><strong>🏆 1</strong></td><td><strong>FinalRun</strong></td><td>Gemini 3 flash, Gemini 3 flash lite</td><td><strong>97.4%</strong></td></tr>
+                            <tr><td>2</td><td>AutoDevice</td><td>gemini 3 pro, sonnet 4.5</td><td>94.8%</td></tr>
+                            <tr><td>3</td><td>DroidRun</td><td>GPT5, Gemini 2.5 Pro</td><td>91.4%</td></tr>
+                            <tr><td>4</td><td>mobile-use</td><td>Gemini 2.5 pro, GPT-5 nano</td><td>91.4%</td></tr>
+                            <tr><td>5</td><td>Surfer 2</td><td>GPT-o3, holo1.5-72b</td><td>87.1%</td></tr>
+                            <tr><td>6</td><td>gbox ai</td><td>Sonnet 4.5</td><td>86.2%</td></tr>
+                        </tbody>
+                    </table>
+                    3 个失败任务：OsmAndTrack（地图追踪）、RecipeDeleteDuplicateRecipes3（复杂食谱查重）、RetroPlaylistDuration（播放列表时长计算）。<br>
+                    <small>数据来源：<a href="https://finalrun.app/benchmark" target="_blank" style="color:var(--secondary)">finalrun.app/benchmark</a></small></p>
+                </div>
+
+                <div class="features">
+                    <div class="feature-item">自然语言编写测试规范</div>
+                    <div class="feature-item">计算机视觉定位元素</div>
+                    <div class="feature-item">UI 变化后自动适配</div>
+                    <div class="feature-item">失败自动生成调试 artifact</div>
+                    <div class="feature-item">跨平台 Android/iOS</div>
+                    <div class="feature-item">支持 Gemini/OpenAI/Claude</div>
+                    <div class="feature-item">AI 编码工具集成</div>
+                    <div class="feature-item">Apache-2.0 开源协议</div>
+                </div>
+            </div>
+
+            <h4>安装 FinalRun</h4>
+            <pre><code><span class="cm"># macOS / Linux 一键安装</span>
+curl -fsSL https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.sh | bash
+
+<span class="cm"># Windows (PowerShell)</span>
+irm https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.ps1 | iex
+
+<span class="cm"># 验证安装</span>
+finalrun --version</code><span class="lang-label">bash</span></pre>
+
+            <h4>配置 AI 提供商</h4>
+            <pre><code><span class="cm"># 在项目根目录创建 .env 文件，选择一个 AI 提供商：</span>
+
+<span class="cm"># 方式一：Google Gemini（推荐，性价比高）</span>
+<span class="kw">echo</span> <span class="str">"GOOGLE_API_KEY=your-key-here"</span> > .env
+
+<span class="cm"># 方式二：OpenAI</span>
+<span class="kw">echo</span> <span class="str">"OPENAI_API_KEY=your-key-here"</span> > .env
+
+<span class="cm"># 方式三：Anthropic Claude</span>
+<span class="kw">echo</span> <span class="str">"ANTHROPIC_API_KEY=your-key-here"</span> > .env</code><span class="lang-label">bash</span></pre>
+
+            <h4>支持的 AI 提供商</h4>
+            <table>
+                <thead><tr><th>提供商</th><th>环境变量</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>Google Gemini</td><td><code>GOOGLE_API_KEY</code></td><td>推荐，成本较低</td></tr>
+                    <tr><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td><td>GPT 系列模型</td></tr>
+                    <tr><td>Anthropic Claude</td><td><code>ANTHROPIC_API_KEY</code></td><td>Claude 系列模型</td></tr>
+                </tbody>
+            </table>
+
+            <h4>编写测试（自然语言 YAML）</h4>
+            <pre><code><span class="cm"># tests/login/spec.yaml</span>
+<span class="tag">name</span>: 用户登录验证
+<span class="tag">app</span>: com.example.myapp
+
+<span class="tag">setup</span>:
+  - 启动应用
+
+<span class="tag">steps</span>:
+  - 点击登录按钮
+  - 在邮箱输入框中输入 <span class="str">"testuser@example.com"</span>
+  - 在密码输入框中输入 <span class="str">"TestPass123!"</span>
+  - 点击提交按钮
+
+<span class="tag">expected</span>:
+  - 首页界面可见
+  - 屏幕上显示用户名 <span class="str">"testuser"</span></code><span class="lang-label">YAML</span></pre>
+
+            <h4>运行测试</h4>
+            <pre><code><span class="cm"># 运行单个测试</span>
+finalrun test tests/login/spec.yaml \
+  --platform android \
+  --model google/gemini-2.5-flash
+
+<span class="cm"># 运行测试套件</span>
+finalrun suite tests/auth_suite.yaml \
+  --platform android \
+  --model google/gemini-2.5-flash
+
+<span class="cm"># 测试失败时自动生成的 artifact 结构：</span>
+<span class="cm"># tests/login/</span>
+<span class="cm"># ├── result.json          # 测试结果详情</span>
+<span class="cm"># ├── actions/             # AI 执行的每一步记录</span>
+<span class="cm"># ├── screenshots/         # 每步截图</span>
+<span class="cm"># ├── device.log           # 设备日志</span>
+<span class="cm"># └── video.mp4            # 测试录屏</span></code><span class="lang-label">bash</span></pre>
+
+            <h4>AI 编码工具集成（自动生成→运行→修复循环）</h4>
+            <p>FinalRun 提供三个核心 AI 技能，可与 Cursor、Claude Code 等编码工具联动：</p>
+            <table>
+                <thead><tr><th>技能</th><th>功能</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td><code>/finalrun-generate-test</code></td><td>生成测试</td><td>读取应用源码，自动推断应用身份，生成完整测试规范</td></tr>
+                    <tr><td><code>/finalrun-use-cli</code></td><td>运行测试</td><td>执行已生成的测试规范</td></tr>
+                    <tr><td><code>/finalrun-test-and-fix</code></td><td>诊断修复</td><td>自动"生成→运行→诊断→修复"循环，区分应用 bug 和测试问题</td></tr>
+                </tbody>
+            </table>
+            <div class="tip" style="margin-top: 16px;">
+                <div class="tip-title">自动触发</div>
+                <p>可在项目的 <code>AGENTS.md</code> 中配置自动触发，让 AI 编码代理在功能开发完成后自动生成并运行测试。</p>
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">费用说明</div>
+                <p>FinalRun 本身完全开源免费（Apache-2.0 协议），但每次测试运行会调用你配置的 AI 提供商 API（Google Gemini / OpenAI / Claude），产生 API 调用费用。费用取决于测试复杂度和所选模型的定价。</p>
+            </div>
+
+            <!-- Stoat -->
+            <div class="tool-card" style="border-color: var(--accent); margin-top: 32px;">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b, #eab308);">St</div>
+                    <div>
+                        <div class="card-title">Stoat</div>
+                        <div class="card-subtitle">开源 · 随机模型 + 进化策略 · 崩溃检测</div>
+                    </div>
+                </div>
+                <p class="card-desc">Stoat（STochastic model App Tester）使用随机有限状态机和进化策略自动探索 Android 应用。在 1661 个 Google Play 热门应用中发现了 2110 个未知 crash（包括微信、Gmail 等）。</p>
+                <div class="features">
+                    <div class="feature-item">GUI 状态机自动建模</div>
+                    <div class="feature-item">进化策略优化测试路径</div>
+                    <div class="feature-item">自动检测 Crash 和 ANR</div>
+                    <div class="feature-item">比 Monkey 覆盖率高 17-31%</div>
+                    <div class="feature-item">发现 3 倍以上 unique crash</div>
+                    <div class="feature-item">完全开源免费</div>
+                </div>
+            </div>
+
+            <h4>安装与使用 Stoat</h4>
+            <pre><code><span class="cm"># 克隆仓库</span>
+git clone https://github.com/tingsu/Stoat.git
+cd Stoat
+
+<span class="cm"># 环境要求：Ubuntu 14.04+, Android SDK (API 19+), Ruby</span>
+
+<span class="cm"># 运行 Stoat 对目标 APK 进行测试</span>
+./bin/stoat --app /path/to/app.apk \
+  --device emulator-5554 \
+  --timeout <span class="num">3600</span>
+
+<span class="cm"># 输出结构</span>
+<span class="cm"># output/</span>
+<span class="cm"># ├── crashes/             # 发现的崩溃</span>
+<span class="cm"># ├── coverage/            # 代码覆盖率</span>
+<span class="cm"># ├── model/               # GUI 状态机模型</span>
+<span class="cm"># │   └── fsm.dot          # 可视化状态机图</span>
+<span class="cm"># └── test_sequences/      # 测试事件序列</span></code><span class="lang-label">bash</span></pre>
+
+            <h3>15.2 推荐免费组合方案</h3>
+            <div class="decision-tree">最佳免费 AI 测试方案：
+│
+├─ 🔍 探索性崩溃检测
+│   ├─ Firebase Robo Test   → 每日运行，免费额度
+│   └─ Stoat               → 深度探索，完全免费
+│
+├─ 🔄 核心流程 E2E 测试
+│   └─ Maestro             → YAML 编写，完全免费
+│
+├─ 🤖 全 AI 自动化测试
+│   └─ FinalRun            → 自然语言驱动（需 LLM API 费用）
+│
+└─ 📊 综合策略
+    ├─ 开发阶段 → Maestro（关键路径）+ Firebase Robo（探索）
+    ├─ PR 阶段  → Maestro（回归测试）
+    └─ 每日构建 → FinalRun（AI 生成新测试）+ Stoat（深度探索）</div>
+
+            <h3>15.3 免费 vs 付费方案对比</h3>
+            <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr><th>维度</th><th>免费方案</th><th>付费方案</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>AI 自修复</td><td>FinalRun（视觉自适应）</td><td>Katalon / Testim / Mabl</td></tr>
+                    <tr><td>视觉回归</td><td>无免费方案</td><td>Applitools</td></tr>
+                    <tr><td>自然语言测试</td><td>FinalRun</td><td>Functionize / Virtuoso</td></tr>
+                    <tr><td>探索性测试</td><td>Firebase Robo + Stoat</td><td>Kobiton Scriptless</td></tr>
+                    <tr><td>多设备兼容</td><td>Firebase 免费额度（有限）</td><td>Sauce Labs / Kobiton</td></tr>
+                    <tr><td>维护成本</td><td style="color:var(--accent)">较高（需自行维护）</td><td style="color:var(--success)">较低（平台托管）</td></tr>
+                    <tr><td>适合团队</td><td>小团队 / 个人开发者 / 创业公司</td><td>中大型团队 / 企业</td></tr>
+                </tbody>
+            </table>
+            </div>
+
+        </section>
+
+        <!-- ==================== 综合测试方案 ==================== -->
+        <section id="testing-plan">
+            <h2>十六、综合测试方案设计</h2>
+
+            <h3>测试金字塔</h3>
+            <div class="pyramid">
+                <div class="pyramid-level py-1">E2E 测试 — Maestro / Appium（少量）</div>
+                <div class="pyramid-level py-2">集成测试 — Espresso + Applitools（适量）</div>
+                <div class="pyramid-level py-3">单元测试 — JUnit + Mockito（大量）</div>
+                <div class="pyramid-level py-4">AI 探索性测试 — Firebase Robo Test（持续运行）</div>
+            </div>
+
+            <h3>完整测试方案</h3>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>阶段一：开发阶段</h4>
+                    <table>
+                        <tr><th>测试类型</th><th>工具</th><th>频率</th><th>目标</th></tr>
+                        <tr><td>单元测试</td><td>JUnit 5 + Mockito</td><td>每次提交</td><td>业务逻辑正确性</td></tr>
+                        <tr><td>UI 单元测试</td><td>Espresso</td><td>每次提交</td><td>组件渲染正确性</td></tr>
+                        <tr><td>AI 探索测试</td><td>Firebase Robo</td><td>每日</td><td>发现崩溃和 ANR</td></tr>
+                    </table>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>阶段二：集成测试</h4>
+                    <table>
+                        <tr><th>测试类型</th><th>工具</th><th>频率</th><th>目标</th></tr>
+                        <tr><td>视觉回归</td><td>Applitools</td><td>每次 PR</td><td>UI 一致性</td></tr>
+                        <tr><td>流程测试</td><td>Maestro</td><td>每次 PR</td><td>关键路径正常</td></tr>
+                        <tr><td>API 集成</td><td>Espresso + MockServer</td><td>每次 PR</td><td>前后端契约</td></tr>
+                    </table>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>阶段三：系统测试</h4>
+                    <table>
+                        <tr><th>测试类型</th><th>工具</th><th>频率</th><th>目标</th></tr>
+                        <tr><td>端到端测试</td><td>Maestro / Katalon</td><td>每次发版</td><td>全流程验证</td></tr>
+                        <tr><td>兼容性测试</td><td>Sauce Labs / Kobiton</td><td>每次发版</td><td>多设备兼容</td></tr>
+                        <tr><td>性能测试</td><td>Firebase Test Lab</td><td>每周</td><td>性能基线</td></tr>
+                    </table>
+                </div>
+
+                <div class="timeline-item">
+                    <h4>阶段四：持续监控</h4>
+                    <table>
+                        <tr><th>测试类型</th><th>工具</th><th>频率</th><th>目标</th></tr>
+                        <tr><td>冒烟测试</td><td>Maestro</td><td>每次部署</td><td>快速验证</td></tr>
+                        <tr><td>全量回归</td><td>Katalon / Testim</td><td>每周</td><td>全面回归</td></tr>
+                        <tr><td>AI 探索</td><td>Firebase Robo</td><td>每日</td><td>持续发现问题</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <h3>CI/CD 完整集成流水线</h3>
+            <pre><code><span class="cm"># .github/workflows/complete-test-pipeline.yml</span>
+<span class="tag">name</span>: Complete Android Test Pipeline
+<span class="tag">on</span>:
+  <span class="tag">push</span>: { <span class="tag">branches</span>: [main, develop] }
+  <span class="tag">pull_request</span>: { <span class="tag">branches</span>: [main] }
+
+<span class="tag">jobs</span>:
+  <span class="cm"># ====== 阶段一：单元测试 ======</span>
+  <span class="tag">unit-tests</span>:
+    <span class="tag">runs-on</span>: ubuntu-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">uses</span>: actions/checkout@v4
+      - <span class="tag">uses</span>: actions/setup-java@v4
+        <span class="tag">with</span>: { <span class="tag">java-version</span>: <span class="str">'17'</span>, <span class="tag">distribution</span>: <span class="str">'temurin'</span> }
+      - <span class="tag">run</span>: ./gradlew testDebugUnitTest
+
+  <span class="cm"># ====== 阶段二：构建 APK ======</span>
+  <span class="tag">build</span>:
+    <span class="tag">needs</span>: unit-tests
+    <span class="tag">runs-on</span>: ubuntu-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">uses</span>: actions/checkout@v4
+      - <span class="tag">run</span>: ./gradlew assembleDebug assembleDebugAndroidTest
+      - <span class="tag">uses</span>: actions/upload-artifact@v4
+        <span class="tag">with</span>: { <span class="tag">name</span>: apk-files, <span class="tag">path</span>: app/build/outputs/apk/ }
+
+  <span class="cm"># ====== 阶段三：并行 AI 测试 ======</span>
+  <span class="tag">firebase-robo</span>:
+    <span class="tag">needs</span>: build
+    <span class="tag">runs-on</span>: ubuntu-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">uses</span>: google-github-actions/auth@v2
+      - <span class="tag">run</span>: |
+          gcloud firebase test android run \
+            --type robo --app app-debug.apk \
+            --device model=Pixel6,version=33
+
+  <span class="tag">maestro-tests</span>:
+    <span class="tag">needs</span>: build
+    <span class="tag">runs-on</span>: macos-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">run</span>: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          maestro test tests/
+
+  <span class="tag">visual-tests</span>:
+    <span class="tag">needs</span>: build
+    <span class="tag">runs-on</span>: macos-latest
+    <span class="tag">env</span>:
+      <span class="tag">APPLITOOLS_API_KEY</span>: ${{ secrets.APPLITOOLS_API_KEY }}
+    <span class="tag">steps</span>:
+      - <span class="tag">run</span>: ./gradlew connectedDebugAndroidTest
+
+  <span class="cm"># ====== 阶段四：兼容性测试 ======</span>
+  <span class="tag">sauce-labs</span>:
+    <span class="tag">needs</span>: [firebase-robo, maestro-tests, visual-tests]
+    <span class="tag">if</span>: github.ref == 'refs/heads/main'
+    <span class="tag">runs-on</span>: ubuntu-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">run</span>: saucectl run</code><span class="lang-label">YAML</span></pre>
+
+            <h3>登录模块测试矩阵</h3>
+            <table>
+                <thead>
+                    <tr><th>测试场景</th><th>测试类型</th><th>工具</th><th>优先级</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>正常登录</td><td>E2E</td><td>Maestro</td><td style="color:#ef4444;font-weight:700;">P0</td></tr>
+                    <tr><td>错误密码</td><td>E2E</td><td>Maestro</td><td style="color:#ef4444;font-weight:700;">P0</td></tr>
+                    <tr><td>空用户名</td><td>E2E</td><td>Maestro</td><td style="color:#f59e0b;font-weight:700;">P1</td></tr>
+                    <tr><td>空密码</td><td>E2E</td><td>Maestro</td><td style="color:#f59e0b;font-weight:700;">P1</td></tr>
+                    <tr><td>超长输入</td><td>E2E</td><td>Maestro</td><td style="color:#10b981;font-weight:700;">P2</td></tr>
+                    <tr><td>SQL 注入尝试</td><td>Security</td><td>Maestro</td><td style="color:#f59e0b;font-weight:700;">P1</td></tr>
+                    <tr><td>网络中断</td><td>E2E</td><td>Espresso</td><td style="color:#f59e0b;font-weight:700;">P1</td></tr>
+                    <tr><td>登录页 UI 回归</td><td>Visual</td><td>Applitools</td><td style="color:#f59e0b;font-weight:700;">P1</td></tr>
+                    <tr><td>多设备兼容</td><td>Compat</td><td>Sauce Labs</td><td style="color:#10b981;font-weight:700;">P2</td></tr>
+                    <tr><td>登录性能</td><td>Perf</td><td>Firebase</td><td style="color:#10b981;font-weight:700;">P2</td></tr>
+                    <tr><td>随机探索</td><td>Exploratory</td><td>Robo Test</td><td style="color:#64748b;font-weight:700;">P3</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ==================== 决策树 ==================== -->
+        <section id="decision-tree">
+            <h2>十七、工具选型决策树</h2>
+            <div class="decision-tree">你需要什么类型的测试？
+│
+├─ 🔍 探索性测试（不写脚本）
+│   ├─ 免费方案 → <strong>Firebase Robo Test</strong>
+│   └─ 付费方案 → <strong>Kobiton Scriptless</strong>
+│
+├─ 👁️ 视觉/UI 回归测试
+│   └─ <strong>Applitools</strong>（业界标准）
+│
+├─ 🔄 端到端流程测试
+│   ├─ 免费/开源   → <strong>Maestro</strong>
+│   ├─ 低代码      → <strong>Mabl</strong> / <strong>Autify</strong>
+│   ├─ 自然语言    → <strong>Virtuoso</strong> / <strong>Functionize</strong>
+│   ├─ 强自修复    → <strong>Katalon</strong> / <strong>Testim</strong>
+│   └─ 全托管服务  → <strong>QA Wolf</strong>
+│
+├─ 📱 多设备兼容性测试
+│   ├─ 大规模云测  → <strong>Sauce Labs</strong>
+│   └─ AI 真机     → <strong>Kobiton</strong>
+│
+└─ 💰 预算有限
+    ├─ 完全免费   → <strong>Maestro</strong> + <strong>Firebase Robo</strong> + <strong>Stoat</strong>
+    ├─ 少量预算   → <strong>Katalon Free</strong> + <strong>Firebase</strong>
+    └─ 全 AI 自动化 → <strong>FinalRun</strong>（开源，需 LLM API 费用）</div>
+        </section>
+
+        <!-- ==================== 最佳实践 ==================== -->
+        <section id="best-practices">
+            <h2>十八、最佳实践</h2>
+
+            <h3>测试编写</h3>
+            <div class="tip">
+                <div class="tip-title">最佳实践清单</div>
+                <ol>
+                    <li><strong>保持测试独立</strong>：每个测试用例独立运行，不依赖其他测试结果</li>
+                    <li><strong>使用有意义的断言</strong>：不仅检查元素存在，还要验证内容正确</li>
+                    <li><strong>避免硬编码等待</strong>：使用智能等待而非 <code>sleep()</code></li>
+                    <li><strong>测试数据隔离</strong>：每次测试使用独立的测试数据</li>
+                    <li><strong>合理分层</strong>：遵循测试金字塔，不要所有测试都写成 E2E</li>
+                </ol>
+            </div>
+
+            <h3>AI 工具使用</h3>
+            <div class="warning">
+                <div class="warning-title">注意事项</div>
+                <ol>
+                    <li><strong>基线管理</strong>：首次运行后仔细审核 AI 生成的基线</li>
+                    <li><strong>逐步扩大范围</strong>：先在关键路径使用 AI 测试，再逐步扩展</li>
+                    <li><strong>定期审核 Self-Healing</strong>：检查 AI 自动修复的定位器是否正确</li>
+                    <li><strong>结合手动测试</strong>：AI 测试不能完全替代人工判断</li>
+                    <li><strong>监控误报率</strong>：过高的误报率说明配置需要调整</li>
+                </ol>
+            </div>
+
+            <h3>CI/CD 集成</h3>
+            <div class="tip">
+                <div class="tip-title">集成建议</div>
+                <ol>
+                    <li><strong>分级执行</strong>：快速测试在 PR 时运行，完整回归在 main 分支运行</li>
+                    <li><strong>并行化</strong>：利用多设备并行减少执行时间</li>
+                    <li><strong>失败即阻断</strong>：关键测试失败应阻止合并</li>
+                    <li><strong>结果可视化</strong>：将测试结果集成到 Dashboard</li>
+                    <li><strong>定期清理</strong>：移除不再需要的测试，保持套件精简</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ ==================== -->
+        <section id="faq">
+            <h2>常见问题</h2>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">AI 测试工具能完全替代传统测试框架吗？</div>
+                <div class="faq-a">
+                    <p>不能。AI 工具最适合作为<strong>补充</strong>，而非替代。传统框架（Espresso、JUnit）在单元测试和确定性验证方面仍然不可替代。推荐组合：</p>
+                    <ul>
+                        <li>单元测试 → JUnit（确定性、快速）</li>
+                        <li>UI 测试 → Espresso + AI 视觉验证</li>
+                        <li>E2E 测试 → Maestro / AI 工具</li>
+                        <li>探索测试 → Firebase Robo / AI 探索</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">如何评估 AI 测试工具的 ROI？</div>
+                <div class="faq-a">
+                    <p>关注以下指标：</p>
+                    <ul>
+                        <li>测试维护时间减少百分比</li>
+                        <li>Self-Healing 成功率</li>
+                        <li>缺陷逃逸率变化</li>
+                        <li>测试覆盖率提升</li>
+                        <li>测试执行总时间</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">AI Self-Healing 可靠吗？</div>
+                <div class="faq-a">
+                    <p>在大多数简单场景下可靠（如 ID 变化、文本微调）。但对于大幅 UI 重构，仍需人工介入。建议定期审核 Self-Healing 日志，设置修复次数阈值。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">选择云端测试还是本地测试？</div>
+                <div class="faq-a">
+                    <p><strong>本地测试</strong>：开发调试、快速反馈、隐私敏感场景。<br><strong>云端测试</strong>：多设备覆盖、CI/CD 集成、团队协作场景。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">如何处理动态内容（如时间戳、广告）？</div>
+                <div class="faq-a">
+                    <ul>
+                        <li>Applitools：使用 <code>ignore region</code> 排除动态区域</li>
+                        <li>Maestro：使用正则匹配 <code>regex: true</code></li>
+                        <li>Katalon：配置动态属性过滤</li>
+                        <li>通用方案：测试前设置固定的测试数据</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 十九、Benchmark 排行榜 ==================== -->
+        <section id="benchmark-leaderboard">
+            <h2>十九、AI 移动端测试代理全景 — Android World Benchmark 排行榜</h2>
+
+            <div class="tip">
+                <p>本节介绍 Android World Benchmark（116 个真实 Android 任务）排行榜上的 AI 移动端测试代理工具。<br>
+                数据来源：<a href="https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0" target="_blank" style="color:var(--secondary)">Android World 官方 Leaderboard</a> · <a href="https://github.com/google-research/android_world" target="_blank" style="color:var(--secondary)">Android World 代码</a> · <a href="https://arxiv.org/abs/2405.14573" target="_blank" style="color:var(--secondary)">Android World 论文</a> · <a href="https://finalrun.app/benchmark" target="_blank" style="color:var(--secondary)">FinalRun Benchmark 页</a></p>
+            </div>
+
+            <h3>19.1 完整排行榜（Top 20）</h3>
+            <table>
+                <thead><tr><th>排名</th><th>工具/代理</th><th>类型</th><th>开源</th><th>模型</th><th>得分</th><th>屏幕表示</th></tr></thead>
+                <tbody>
+                    <tr style="background:rgba(16,185,129,0.08)"><td><strong>🏆 1</strong></td><td><strong>AGI-0</strong></td><td>AI agent</td><td>✗</td><td>AGI-0</td><td><strong>97.4%</strong></td><td>Screenshot</td></tr>
+                    <tr style="background:rgba(16,185,129,0.08)"><td><strong>🏆 1</strong></td><td><strong>MobileUseAgent</strong></td><td>AI agent</td><td>✔</td><td>Seed1.8-GUI</td><td><strong>97.4%</strong></td><td>Screenshot</td></tr>
+                    <tr style="background:rgba(16,185,129,0.08)"><td><strong>🏆 1</strong></td><td><strong>FinalRun</strong></td><td>AI agent</td><td>✔</td><td>Gemini 3 flash, Gemini 3 flash lite</td><td><strong>97.4%</strong></td><td>Screenshot + A11y</td></tr>
+                    <tr><td>4</td><td>askui AndroidVisionAgent</td><td>AI agent</td><td>✔</td><td>askui, Claude 4.5/4.0 Sonnet</td><td>94.8%</td><td>Screenshot</td></tr>
+                    <tr><td>4</td><td>AutoDevice</td><td>AI agent</td><td>✔</td><td>gemini 3 pro, sonnet 4.5</td><td>94.8%</td><td>Screenshot</td></tr>
+                    <tr><td>6</td><td>DroidRun</td><td>AI agent</td><td>✔</td><td>GPT5, Gemini 2.5 Pro</td><td>91.4%</td><td>Screenshot + A11y</td></tr>
+                    <tr><td>6</td><td>mobile-use (minitap-ai)</td><td>AI agent</td><td>✔</td><td>Llama 4-scout, Gemini 2.5 pro, GPT-5 nano</td><td>91.4%</td><td>Screenshot + A11y</td></tr>
+                    <tr><td>8</td><td>Surfer 2</td><td>AI agent</td><td>—</td><td>GPT-o3, holo1.5-72b</td><td>87.1%</td><td>—</td></tr>
+                    <tr><td>9</td><td>gbox ai</td><td>AI agent</td><td>—</td><td>Sonnet 4.5</td><td>86.2%</td><td>—</td></tr>
+                    <tr><td>10</td><td>M3A (AndroidWorld 基线)</td><td>AI agent</td><td>✔</td><td>GPT-4o, Gemini 1.5 Pro</td><td>77.6%</td><td>A11y tree</td></tr>
+                    <tr><td>11</td><td>OS-Atlas</td><td>AI agent</td><td>✔</td><td>GPT-4o + OS-Atlas-7B</td><td>72.4%</td><td>Screenshot + A11y</td></tr>
+                    <tr><td>12</td><td>CogAgent</td><td>Model</td><td>✔</td><td>CogAgent-Chat-18B</td><td>71.6%</td><td>Screenshot</td></tr>
+                    <tr><td>13</td><td>UI-Venus</td><td>Model</td><td>✔</td><td>UI-Venus-Navi-72B</td><td>65.9%</td><td>Screenshot</td></tr>
+                    <tr><td>14</td><td>MobileUse (MadeAgents)</td><td>AI agent</td><td>✔</td><td>Qwen2.5-VL-72B</td><td>62.9%</td><td>Screenshot</td></tr>
+                    <tr><td>16</td><td>JT-GUIAgent-V1</td><td>AI agent</td><td>✗</td><td>JT-GUIAgent-V1</td><td>60.0%</td><td>Screenshot</td></tr>
+                    <tr><td>17</td><td>V-Droid</td><td>AI agent</td><td>✔</td><td>V-Droid (Llama8B)</td><td>59.5%</td><td>A11y tree</td></tr>
+                    <tr><td>18</td><td>Agent S2</td><td>AI agent</td><td>✔</td><td>Agent S2</td><td>54.3%</td><td>Screenshot</td></tr>
+                    <tr><td>19</td><td>MAI-UI</td><td>Model</td><td>✔</td><td>MAI-UI-2B</td><td>49.1%</td><td>Screenshot</td></tr>
+                    <tr><td>20</td><td>GUI-Explorer</td><td>AI agent</td><td>✔</td><td>GPT-4o</td><td>47.4%</td><td>Screenshot + A11y</td></tr>
+                    <tr style="background:rgba(245,158,11,0.08)"><td>—</td><td>Human 基准</td><td>—</td><td>—</td><td>—</td><td><strong>80.0%</strong></td><td>—</td></tr>
+                </tbody>
+            </table>
+
+            <h3>19.2 核心工具详细介绍</h3>
+
+            <div class="tool-card">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);font-size:18px;">AGI</div><div><div class="card-title">AGI-0</div><div class="card-subtitle">闭源商用 AI agent · 纯截图输入 · 97.4%</div></div></div>
+                <p class="card-desc">AGI-0 由 AGI Company（AGI Inc.）开发，是完全基于截图视觉理解来操作手机的 AI agent。与多数 Top 工具不同，AGI-0 不使用 A11y tree，纯粹通过截图理解屏幕内容，可在任何 Android ROM 上运行。其架构结合了规划（planning）、记忆（memory）和持续验证（continuous verification）三大模块。</p>
+                <div class="features"><div class="feature-item">纯截图视觉理解</div><div class="feature-item">不依赖 A11y tree</div><div class="feature-item">规划+记忆+验证架构</div><div class="feature-item">闭源·提供 API</div></div>
+                <p style="margin-top:10px;"><a href="https://www.theagi.company/blog/android-world" target="_blank" style="color:var(--secondary)">官方博客 →</a> · <a href="https://www.theagi.company" target="_blank" style="color:var(--secondary)">官网 →</a></p>
+            </div>
+
+            <div class="tool-card">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#059669,#34d399);font-size:18px;">MU</div><div><div class="card-title">MobileUseAgent</div><div class="card-subtitle">开源 · Seed1.8-GUI 模型 · 97.4%</div></div></div>
+                <p class="card-desc">使用 Seed1.8-GUI 专用模型，基于纯截图实现 97.4% 的顶尖成绩。项目完全开源，展示了专用 GUI 模型在移动端自动化上的巨大潜力。</p>
+                <div class="features"><div class="feature-item">Seed1.8-GUI 专用模型</div><div class="feature-item">完全开源</div><div class="feature-item">纯截图输入</div><div class="feature-item">并列榜首 97.4%</div></div>
+            </div>
+
+            <div class="tool-card" style="border-color: var(--secondary);">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#2563eb,#60a5fa);font-size:18px;">AK</div><div><div class="card-title">askui AndroidVisionAgent</div><div class="card-subtitle">企业级 AI 视觉测试平台 · Claude 多模型 · 94.8%</div></div></div>
+                <p class="card-desc">askui（德国）是一个企业级 AI UI 测试平台，支持 Android、iOS、桌面端和 Web。其 AndroidVisionAgent 使用 Claude 4.5 Sonnet + Claude 4.0 Sonnet 多模型组合，通过纯截图方式达到 94.8% 的成功率。核心能力包括 AI 视觉测试、自修复定位器、跨平台支持。作为传统 UI 测试平台向 AI agent 转型的代表，展示了企业级测试工具向代理式测试演进的趋势。</p>
+                <div class="features"><div class="feature-item">AI 视觉测试</div><div class="feature-item">自修复定位器</div><div class="feature-item">跨平台支持</div><div class="feature-item">部分开源</div></div>
+                <p style="margin-top:10px;"><a href="https://www.askui.com" target="_blank" style="color:var(--secondary)">官网 →</a> · <a href="https://github.com/askui" target="_blank" style="color:var(--secondary)">GitHub →</a> · <a href="https://docs.askui.com" target="_blank" style="color:var(--secondary)">文档 →</a></p>
+            </div>
+
+            <div class="tool-card">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#dc2626,#f87171);font-size:18px;">AD</div><div><div class="card-title">AutoDevice</div><div class="card-subtitle">开源 · gemini 3 pro + sonnet 4.5 · 纯截图 94.8%</div></div></div>
+                <p class="card-desc">完全开源的 AI agent 系统（⭐3），采用 gemini 3 pro + sonnet 4.5 双模型协作架构。最大特色是纯截图输入，不依赖 A11y tree，在缺少无障碍支持的自定义控件或第三方 ROM 上也能正常工作。提出了"Agentic QA 1.0"概念，将 AI agent 用于端到端质量保障。</p>
+                <div class="features"><div class="feature-item">纯截图输入</div><div class="feature-item">双模型协作架构</div><div class="feature-item">Agentic QA 概念</div><div class="feature-item">完全开源</div></div>
+                <p style="margin-top:10px;"><a href="https://autodevice.io/benchmark/" target="_blank" style="color:var(--secondary)">Benchmark →</a> · <a href="https://github.com/autodevice/android_world" target="_blank" style="color:var(--secondary)">GitHub →</a> · <a href="https://autodevice.io" target="_blank" style="color:var(--secondary)">官网 →</a></p>
+            </div>
+
+            <div class="tool-card">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#0891b2,#22d3ee);font-size:18px;">DR</div><div><div class="card-title">DroidRun</div><div class="card-subtitle">GPT5 推理 + Gemini 2.5 Pro 执行 · 63%→91.4%</div></div></div>
+                <p class="card-desc">采用经典的多模型分工架构：GPT-5 负责推理和规划，Gemini 2.5 Pro 负责 UI 操作执行。结合 A11y tree 和截图输入，得分从 63.0% 持续提升至 91.4%。还提供 droidrun-agent Python 库（⭐8），支持 HTTP/WebSocket 控制模式，内置 MCP Server 可接入 Cursor、Claude Code 等工具。</p>
+                <div class="features"><div class="feature-item">多模型分工架构</div><div class="feature-item">Screenshot + A11y</div><div class="feature-item">63%→91.4% 迭代提升</div><div class="feature-item">MCP Server 集成</div></div>
+                <p style="margin-top:10px;"><a href="https://github.com/droidrun/droidrun-android-world" target="_blank" style="color:var(--secondary)">droidrun-android-world →</a> · <a href="https://github.com/hanxi/droidrun-agent" target="_blank" style="color:var(--secondary)">droidrun-agent (Python) →</a> · <a href="https://github.com/droidrun" target="_blank" style="color:var(--secondary)">DroidRun Org →</a></p>
+            </div>
+
+            <div class="tool-card" style="border-color: var(--secondary);">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#7c3aed,#c084fc);font-size:18px;">MU</div><div><div class="card-title">mobile-use（minitap-ai / MadeAgents）</div><div class="card-subtitle">最热门开源 Android 代理 · ⭐2,549 · NeurIPS 2025</div></div></div>
+                <p class="card-desc">当前最热门的开源 Android 自动化代理（⭐2,549）。学术原版（MadeAgents）提出了<strong>分层反思驱动 GUI 代理框架</strong>，被 NeurIPS 2025 接收。商业版（Minitap AI）使用 Llama 4-scout、Gemini 2.5 pro、GPT-5 nano 多模型组合，得分 91.4%。提供云端平台、MCP Server、Python SDK 完整工具链。</p>
+                <div class="features"><div class="feature-item">自然语言控制手机</div><div class="feature-item">应用内数据抓取</div><div class="feature-item">WebUI + API + MCP</div><div class="feature-item">开源 Apache-2.0</div><div class="feature-item">云端执行平台</div><div class="feature-item">可配置多种 LLM</div></div>
+                <p style="margin-top:10px;"><a href="https://github.com/minitap-ai/mobile-use" target="_blank" style="color:var(--secondary)">GitHub (商业版) →</a> · <a href="https://github.com/MadeAgents/mobile-use" target="_blank" style="color:var(--secondary)">GitHub (学术原版) →</a> · <a href="https://arxiv.org/abs/2507.16853" target="_blank" style="color:var(--secondary)">论文 (NeurIPS 2025) →</a><br>
+                <a href="https://platform.mobile-use.ai" target="_blank" style="color:var(--secondary)">云端平台 →</a> · <a href="https://docs.minitap.ai" target="_blank" style="color:var(--secondary)">文档 →</a> · <a href="https://minitap.ai/benchmark" target="_blank" style="color:var(--secondary)">Benchmark →</a></p>
+            </div>
+
+            <div class="tool-card">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);font-size:18px;">SF</div><div><div class="card-title">Surfer 2</div><div class="card-subtitle">GPT-o3 + holo1.5-72b · 87.1%</div></div></div>
+                <p class="card-desc">Surfer 2 使用 GPT-o3 作为推理引擎，配合 holo1.5-72b 多模态模型进行视觉理解，采用"强大推理 + 专用视觉"的分层架构。目前公开资料较少。</p>
+                <div class="features"><div class="feature-item">GPT-o3 推理引擎</div><div class="feature-item">holo1.5-72b 视觉理解</div><div class="feature-item">分层架构</div></div>
+                <p style="margin-top:10px;"><a href="https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0" target="_blank" style="color:var(--secondary)">Android World Leaderboard →</a></p>
+            </div>
+
+            <div class="tool-card" style="border-color: var(--success);">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#10b981,#6ee7b7);font-size:18px;">GB</div><div><div class="card-title">gbox ai（GBOX）</div><div class="card-subtitle">跨环境 AI agent · Sonnet 4.5 · ⭐174 · 86.2%</div></div></div>
+                <p class="card-desc">GBOX（⭐174）是一个功能全面的 AI agent 环境，不仅限 Android，还支持<strong>浏览器、桌面、Linux 沙箱</strong>。提供 CLI 工具和 MCP Server，可接入 Cursor、Claude Code。安装方式多样（brew/npm/install.sh），跨 macOS/Linux/Windows 平台，提供 Web Dashboard 远程控制。</p>
+                <div class="features"><div class="feature-item">跨环境：Android+桌面+浏览器</div><div class="feature-item">MCP Server 集成</div><div class="feature-item">brew/npm/install.sh 安装</div><div class="feature-item">Apache-2.0 开源</div><div class="feature-item">Web Dashboard</div></div>
+                <p style="margin-top:10px;"><a href="https://github.com/babelcloud/gbox" target="_blank" style="color:var(--secondary)">GitHub →</a> · <a href="https://gbox.ai" target="_blank" style="color:var(--secondary)">Web Dashboard →</a> · <a href="https://www.npmjs.com/package/@gbox.ai/cli" target="_blank" style="color:var(--secondary)">npm 包 →</a></p>
+            </div>
+
+            <div class="tool-card">
+                <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#64748b,#94a3b8);font-size:18px;">M3</div><div><div class="card-title">M3A（AndroidWorld 基线）</div><div class="card-subtitle">官方基线 · GPT-4o · A11y tree · 77.6%</div></div></div>
+                <p class="card-desc">M3A（Multi-Modal Agent）是 AndroidWorld 官方提供的基线 agent，使用 GPT-4o 或 Gemini 1.5 Pro，基于 A11y tree 输入，得分 77.6%。作为官方 baseline，提供公平的参考基准供后续研究者对比改进。</p>
+                <div class="features"><div class="feature-item">官方基线方案</div><div class="feature-item">GPT-4o / Gemini 1.5 Pro</div><div class="feature-item">纯 A11y tree 输入</div><div class="feature-item">可复现参考基准</div></div>
+                <p style="margin-top:10px;"><a href="https://github.com/google-research/android_world" target="_blank" style="color:var(--secondary)">GitHub →</a> · <a href="https://arxiv.org/abs/2405.14573" target="_blank" style="color:var(--secondary)">论文 →</a></p>
+            </div>
+
+            <h3>19.3 趋势分析</h3>
+            <div class="comparison-grid">
+                <div class="comp-card">
+                    <h4>🏆 AI 超越人类基准</h4>
+                    <p>Top 3 工具（97.4%）已大幅超越人类表现（80.0%），AI 在移动端自动化测试领域已超越人工操作。</p>
+                </div>
+                <div class="comp-card">
+                    <h4>📸 混合方案领先</h4>
+                    <p>截图 + A11y 树混合方案普遍优于纯截图，但 Top 3 中两种路线都有（AGI-0 纯截图、FinalRun 混合方案）。</p>
+                </div>
+                <div class="comp-card">
+                    <h4>🔓 开源是主流</h4>
+                    <p>Top 10 中 80% 的工具是开源的，有利于社区共建和快速迭代。</p>
+                </div>
+                <div class="comp-card">
+                    <h4>🤖 多模型协作</h4>
+                    <p>DroidRun、mobile-use、AutoDevice 等都采用推理模型 + 执行模型的分工架构。</p>
+                </div>
+            </div>
+
+            <h3>19.4 与本文其他工具的关系</h3>
+            <table>
+                <thead><tr><th>维度</th><th>传统 AI 测试工具（第2-14章）</th><th>AI 移动端测试代理（本节）</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>执行方式</strong></td><td>基于脚本/录制回放</td><td>AI 自主操作手机</td></tr>
+                    <tr><td><strong>定位方式</strong></td><td>XPath/ID/视觉比对</td><td>视觉理解 + 语义分析</td></tr>
+                    <tr><td><strong>测试编写</strong></td><td>YAML/代码/自然语言</td><td>给出任务目标即可</td></tr>
+                    <tr><td><strong>输出</strong></td><td>通过/失败</td><td>任务完成度评估</td></tr>
+                    <tr><td><strong>适用场景</strong></td><td>回归测试、CI/CD</td><td>探索性测试、复杂任务</td></tr>
+                    <tr><td><strong>成熟度</strong></td><td>企业级成熟产品</td><td>前沿研究/早期产品</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ==================== 附录 ==================== -->
+        <section>
+            <h2>附录</h2>
+
+            <h3>A. 环境要求汇总</h3>
+            <table>
+                <thead>
+                    <tr><th>依赖</th><th>最低版本</th><th>用途</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Java JDK</td><td>17+</td><td>构建 Android 项目</td></tr>
+                    <tr><td>Android SDK</td><td>API 30+</td><td>Android 开发环境</td></tr>
+                    <tr><td>Node.js</td><td>18+</td><td>CLI 工具运行环境</td></tr>
+                    <tr><td>Python</td><td>3.9+</td><td>Test.ai、Appium 脚本</td></tr>
+                    <tr><td>Appium</td><td>2.0+</td><td>移动端自动化框架</td></tr>
+                    <tr><td>ADB</td><td>最新</td><td>Android 设备通信</td></tr>
+                </tbody>
+            </table>
+
+            <h3>B. 推荐学习路径</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>入门（1-2 周）</h4>
+                    <ul>
+                        <li>Firebase Robo Test（零代码上手）</li>
+                        <li>Maestro（YAML 语法简单）</li>
+                        <li>了解测试金字塔概念</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>进阶（2-4 周）</h4>
+                    <ul>
+                        <li>Espresso + Applitools（视觉测试）</li>
+                        <li>Katalon Studio（全功能平台）</li>
+                        <li>CI/CD 集成实践</li>
+                    </ul>
+                </div>
+                <div class="timeline-item">
+                    <h4>高级（1-2 月）</h4>
+                    <ul>
+                        <li>自定义 AI 测试框架</li>
+                        <li>多工具协同方案</li>
+                        <li>大规模测试基础设施搭建</li>
+                        <li>性能测试 + AI 分析</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border);">
+            <p>Android AI 自动化测试工具完全指南 · v1.1 · 2026年5月</p>
+            <p style="margin-top: 6px;">本文档持续更新中，如有问题或建议请随时反馈</p>
+        </footer>
+    </div>
+</div>
+
+<!-- 返回顶部 -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // 侧边栏高亮
+    const navLinks = document.querySelectorAll('.sidebar nav a');
+    const sections = document.querySelectorAll('section[id]');
+
+    function updateActiveNav() {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 100) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    // 返回顶部按钮
+    function updateBackToTop() {
+        const btn = document.getElementById('backToTop');
+        if (window.pageYOffset > 300) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    }
+
+    window.addEventListener('scroll', () => {
+        updateActiveNav();
+        updateBackToTop();
+    });
+
+    // 移动端菜单切换
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    // FAQ 展开折叠
+    function toggleFaq(el) {
+        el.parentElement.classList.toggle('open');
+    }
+
+    // 点击侧边栏链接后关闭（移动端）
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 900) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        });
+    });
+</script>
+</body>
+</html>
