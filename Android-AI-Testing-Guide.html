@@ -646,42 +646,44 @@
         <p>v1.1 · 2026年5月</p>
     </div>
     <nav>
-        <div class="nav-section">概览</div>
-        <a href="#overview">工具总览与对比</a>
+        <div class="nav-section">第1章</div>
+        <a href="#ch1-overview">工具总览与对比</a>
 
-        <div class="nav-section">Google 官方</div>
-        <a href="#firebase">Firebase Robo Test</a>
+        <div class="nav-section">第2章</div>
+        <a href="#ch2-opensource">免费/开源 AI 测试工具</a>
 
-        <div class="nav-section">开源工具</div>
-        <a href="#maestro">Maestro</a>
+        <div class="nav-section">第3章</div>
+        <a href="#ch3-maestro">Maestro</a>
 
-        <div class="nav-section">AI 视觉测试</div>
-        <a href="#applitools">Applitools</a>
+        <div class="nav-section">第4章</div>
+        <a href="#ch4-firebase">Firebase Test Lab + Robo Test</a>
 
-        <div class="nav-section">全功能平台</div>
-        <a href="#katalon">Katalon Studio</a>
-        <a href="#testai">Test.ai</a>
-        <a href="#testim">Testim</a>
-        <a href="#mabl">Mabl</a>
+        <div class="nav-section">第5章</div>
+        <a href="#ch5-applitools">Applitools</a>
 
-        <div class="nav-section">企业级方案</div>
-        <a href="#functionize">Functionize</a>
-        <a href="#saucelabs">Sauce Labs</a>
-        <a href="#autify">Autify</a>
-        <a href="#qawolf">QA Wolf</a>
-        <a href="#virtuoso">Virtuoso</a>
-        <a href="#kobiton">Kobiton</a>
+        <div class="nav-section">第6章</div>
+        <a href="#ch6-katalon">Katalon Studio</a>
 
-        <div class="nav-section">开源/免费 AI</div>
-        <a href="#opensource-ai">免费 AI 测试工具</a>
+        <div class="nav-section">第7章</div>
+        <a href="#ch7-tools">其他 AI 测试工具（简介）</a>
 
-        <div class="nav-section">方案设计</div>
-        <a href="#testing-plan">综合测试方案</a>
-        <a href="#decision-tree">工具选型决策树</a>
-        <a href="#best-practices">最佳实践</a>
-        <a href="#faq">常见问题</a>
-        <div class="nav-section">前沿</div>
-        <a href="#benchmark-leaderboard">AI 测试代理排行榜</a>
+        <div class="nav-section">第8章</div>
+        <a href="#ch8-testing-plan">综合测试方案设计</a>
+
+        <div class="nav-section">第9章</div>
+        <a href="#ch9-decision-tree">工具选型决策树</a>
+
+        <div class="nav-section">第10章</div>
+        <a href="#ch10-benchmark">AI 移动端测试代理排行榜</a>
+
+        <div class="nav-section">第11章</div>
+        <a href="#ch11-best-practices">最佳实践</a>
+
+        <div class="nav-section">第12章</div>
+        <a href="#ch12-faq">常见问题</a>
+
+        <div class="nav-section">附录</div>
+        <a href="#appendix">环境要求与学习路径</a>
     </nav>
 </aside>
 
@@ -700,10 +702,9 @@
     </header>
 
     <div class="content">
-
         <!-- ==================== 总览 ==================== -->
-        <section id="overview">
-            <h2>一、工具总览与对比</h2>
+        <section id="ch1-overview">
+            <h2>1、工具总览与对比</h2>
 
             <h3>1.1 核心对比表</h3>
             <div style="overflow-x:auto">
@@ -770,123 +771,234 @@
                 </div>
             </div>
         </section>
+        <!-- ==================== 免费/开源 AI 测试工具 ==================== -->
+        <section id="ch2-opensource">
+            <h2>2、免费/开源 AI 测试工具</h2>
+            <p>本章节聚焦于<strong>完全免费或开源</strong>的 AI 驱动测试方案，适合预算有限但希望利用 AI 能力的团队。</p>
 
-        <!-- ==================== Firebase ==================== -->
-        <section id="firebase">
-            <div class="tool-card">
+            <h3>2.1 免费/开源方案对比表</h3>
+            <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>工具</th>
+                        <th>AI 能力</th>
+                        <th>开源/免费</th>
+                        <th>适用场景</th>
+                        <th>GitHub</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>FinalRun</td><td>计算机视觉 + NLP</td><td>开源（需 LLM API 费用）</td><td>全 AI 自动化测试 <strong>🏆 Benchmark 第1名 (97.4%)</strong></td><td><a href="https://github.com/final-run/finalrun-agent" style="color:var(--secondary)">finalrun-agent</a></td></tr>
+                    <tr><td>Stoat</td><td>随机模型 + 进化策略</td><td>完全开源</td><td>崩溃检测/探索测试</td><td><a href="https://github.com/tingsu/Stoat" style="color:var(--secondary)">Stoat</a></td></tr>
+                    <tr><td>Maestro</td><td>AI 辅助定位</td><td>完全开源</td><td>端到端流程测试</td><td><a href="https://github.com/mobile-dev-inc/maestro" style="color:var(--secondary)">maestro</a></td></tr>
+                    <tr><td>Firebase Robo</td><td>AI 自动探索</td><td>免费额度</td><td>探索性测试</td><td>Google 官方</td></tr>
+                </tbody>
+            </table>
+            </div>
+
+            <!-- FinalRun -->
+            <div class="tool-card" style="border-color: var(--success);">
                 <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #ff9800, #f44336);">🔥</div>
+                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">FR</div>
                     <div>
-                        <div class="card-title">Firebase Test Lab + Robo Test</div>
-                        <div class="card-subtitle">Google 官方 · AI 自动探索测试</div>
+                        <div class="card-title">FinalRun</div>
+                        <div class="card-subtitle">开源 · AI 移动应用测试代理 · 计算机视觉 + NLP</div>
                     </div>
                 </div>
-                <p class="card-desc">Firebase Test Lab 是 Google 官方提供的云端测试基础设施。其中 Robo Test 是一个 AI 驱动的自动探索性测试工具，无需编写任何测试脚本，AI 会自动爬取应用的 UI 界面，发现崩溃和异常。</p>
+                <p class="card-desc">FinalRun 是一个开源的 AI 驱动命令行工具，用于自动化测试 Android 和 iOS 移动应用。开发者使用自然语言编写 YAML 格式的测试规范，AI 模型会在模拟器或真机上自动执行点击、滑动、输入等操作，并生成详细的测试报告。</p>
+
+                <div class="tip">
+                    <div class="tip-title">🏆 Benchmark 表现</div>
+                    <p>FinalRun 在 <strong>Android World Benchmark</strong>（116 个真实 Android 任务）上取得了 <strong>97.4%</strong> 的成功率，位居并列第一。代表模型组合为 Gemini 3 flash + Gemini 3 flash lite，完成 113 个任务，仅 3 个失败。<br>详细 Top 20 排行与趋势分析见第 10 章。<br><small>数据来源：<a href="https://finalrun.app/benchmark" target="_blank" style="color:var(--secondary)">finalrun.app/benchmark</a></small></p>
+                </div>
+
                 <div class="features">
-                    <div class="feature-item">AI 自动探索 UI 路径</div>
-                    <div class="feature-item">智能表单填写</div>
-                    <div class="feature-item">崩溃和 ANR 自动检测</div>
-                    <div class="feature-item">测试截图和录屏</div>
-                    <div class="feature-item">性能指标收集</div>
-                    <div class="feature-item">每天 15 次免费虚拟设备测试</div>
+                    <div class="feature-item">自然语言编写测试规范</div>
+                    <div class="feature-item">计算机视觉定位元素</div>
+                    <div class="feature-item">UI 变化后自动适配</div>
+                    <div class="feature-item">失败自动生成调试 artifact</div>
+                    <div class="feature-item">跨平台 Android/iOS</div>
+                    <div class="feature-item">支持 Gemini/OpenAI/Claude</div>
+                    <div class="feature-item">AI 编码工具集成</div>
+                    <div class="feature-item">Apache-2.0 开源协议</div>
                 </div>
             </div>
 
-            <h3>2.1 环境搭建</h3>
-            <pre><code><span class="cm"># 安装 Google Cloud SDK</span>
-curl https://sdk.cloud.google.com | bash
-exec -l $SHELL
+            <h3>2.2 FinalRun</h3>
 
-<span class="cm"># 初始化并登录</span>
-gcloud init
-gcloud auth login
+            <h4>安装 FinalRun</h4>
+            <pre><code><span class="cm"># macOS / Linux 一键安装</span>
+curl -fsSL https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.sh | bash
 
-<span class="cm"># 安装 Firebase CLI</span>
-npm install -g firebase-tools
-firebase login</code><span class="lang-label">bash</span></pre>
+<span class="cm"># Windows (PowerShell)</span>
+irm https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.ps1 | iex
 
-            <h3>2.2 gcloud CLI 执行测试</h3>
-            <pre><code><span class="cm"># 基础 Robo 测试</span>
-gcloud firebase test android run \
-  --type robo \
-  --app app/build/outputs/apk/debug/app-debug.apk \
-  --device model=Pixel6,version=33,locale=zh_CN,orientation=portrait \
-  --timeout 300s
+<span class="cm"># 验证安装</span>
+finalrun --version</code><span class="lang-label">bash</span></pre>
 
-<span class="cm"># 多设备并行测试</span>
-gcloud firebase test android run \
-  --type robo \
-  --app app-debug.apk \
-  --device model=Pixel6,version=33 \
-  --device model=Pixel7,version=34 \
-  --device model=oriole,version=31 \
-  --timeout 600s \
-  --results-dir my-test-results</code><span class="lang-label">bash</span></pre>
+            <h4>配置 AI 提供商</h4>
+            <pre><code><span class="cm"># 在项目根目录创建 .env 文件，选择一个 AI 提供商：</span>
 
-            <h3>2.3 Robo 引导脚本</h3>
-            <pre><code>{
-  <span class="str">"steps"</span>: [
-    {
-      <span class="str">"eventType"</span>: <span class="str">"VIEW_CLICKED"</span>,
-      <span class="str">"elementDescriptors"</span>: [{
-        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/login_button"</span>
-      }]
-    },
-    {
-      <span class="str">"eventType"</span>: <span class="str">"VIEW_TEXT_CHANGED"</span>,
-      <span class="str">"elementDescriptors"</span>: [{
-        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/username_input"</span>
-      }],
-      <span class="str">"replacementText"</span>: <span class="str">"testuser@example.com"</span>
-    },
-    {
-      <span class="str">"eventType"</span>: <span class="str">"VIEW_TEXT_CHANGED"</span>,
-      <span class="str">"elementDescriptors"</span>: [{
-        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/password_input"</span>
-      }],
-      <span class="str">"replacementText"</span>: <span class="str">"TestPass123!"</span>
-    },
-    {
-      <span class="str">"eventType"</span>: <span class="str">"VIEW_CLICKED"</span>,
-      <span class="str">"elementDescriptors"</span>: [{
-        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/submit_button"</span>
-      }]
-    }
-  ]
-}</code><span class="lang-label">JSON</span></pre>
+<span class="cm"># 方式一：Google Gemini（推荐，性价比高）</span>
+<span class="kw">echo</span> <span class="str">"GOOGLE_API_KEY=your-key-here"</span> > .env
 
-            <h3>2.4 CI/CD 集成 (GitHub Actions)</h3>
-            <pre><code><span class="cm"># .github/workflows/firebase-test.yml</span>
-<span class="tag">name</span>: Firebase Robo Test
-<span class="tag">on</span>:
-  <span class="tag">push</span>:
-    <span class="tag">branches</span>: [main, develop]
+<span class="cm"># 方式二：OpenAI</span>
+<span class="kw">echo</span> <span class="str">"OPENAI_API_KEY=your-key-here"</span> > .env
 
-<span class="tag">jobs</span>:
-  <span class="tag">robo-test</span>:
-    <span class="tag">runs-on</span>: ubuntu-latest
-    <span class="tag">steps</span>:
-      - <span class="tag">uses</span>: actions/checkout@v4
+<span class="cm"># 方式三：Anthropic Claude</span>
+<span class="kw">echo</span> <span class="str">"ANTHROPIC_API_KEY=your-key-here"</span> > .env</code><span class="lang-label">bash</span></pre>
 
-      - <span class="tag">name</span>: Build Debug APK
-        <span class="tag">run</span>: ./gradlew assembleDebug
+            <h4>支持的 AI 提供商</h4>
+            <table>
+                <thead><tr><th>提供商</th><th>环境变量</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>Google Gemini</td><td><code>GOOGLE_API_KEY</code></td><td>推荐，成本较低</td></tr>
+                    <tr><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td><td>GPT 系列模型</td></tr>
+                    <tr><td>Anthropic Claude</td><td><code>ANTHROPIC_API_KEY</code></td><td>Claude 系列模型</td></tr>
+                </tbody>
+            </table>
 
-      - <span class="tag">name</span>: Authenticate to Google Cloud
-        <span class="tag">uses</span>: google-github-actions/auth@v2
-        <span class="tag">with</span>:
-          <span class="tag">credentials_json</span>: ${{ secrets.GCP_SA_KEY }}
+            <h4>编写测试（自然语言 YAML）</h4>
+            <pre><code><span class="cm"># tests/login/spec.yaml</span>
+<span class="tag">name</span>: 用户登录验证
+<span class="tag">app</span>: com.example.myapp
 
-      - <span class="tag">name</span>: Run Robo Test
-        <span class="tag">run</span>: |
-          gcloud firebase test android run \
-            --type robo \
-            --app app/build/outputs/apk/debug/app-debug.apk \
-            --device model=Pixel6,version=33,locale=zh_CN \
-            --timeout 300s</code><span class="lang-label">YAML</span></pre>
+<span class="tag">setup</span>:
+  - 启动应用
+
+<span class="tag">steps</span>:
+  - 点击登录按钮
+  - 在邮箱输入框中输入 <span class="str">"testuser@example.com"</span>
+  - 在密码输入框中输入 <span class="str">"TestPass123!"</span>
+  - 点击提交按钮
+
+<span class="tag">expected</span>:
+  - 首页界面可见
+  - 屏幕上显示用户名 <span class="str">"testuser"</span></code><span class="lang-label">YAML</span></pre>
+
+            <h4>运行测试</h4>
+            <pre><code><span class="cm"># 运行单个测试</span>
+finalrun test tests/login/spec.yaml \
+  --platform android \
+  --model google/gemini-2.5-flash
+
+<span class="cm"># 运行测试套件</span>
+finalrun suite tests/auth_suite.yaml \
+  --platform android \
+  --model google/gemini-2.5-flash
+
+<span class="cm"># 测试失败时自动生成的 artifact 结构：</span>
+<span class="cm"># tests/login/</span>
+<span class="cm"># ├── result.json          # 测试结果详情</span>
+<span class="cm"># ├── actions/             # AI 执行的每一步记录</span>
+<span class="cm"># ├── screenshots/         # 每步截图</span>
+<span class="cm"># ├── device.log           # 设备日志</span>
+<span class="cm"># └── video.mp4            # 测试录屏</span></code><span class="lang-label">bash</span></pre>
+
+            <h4>AI 编码工具集成（自动生成→运行→修复循环）</h4>
+            <p>FinalRun 提供三个核心 AI 技能，可与 Cursor、Claude Code 等编码工具联动：</p>
+            <table>
+                <thead><tr><th>技能</th><th>功能</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td><code>/finalrun-generate-test</code></td><td>生成测试</td><td>读取应用源码，自动推断应用身份，生成完整测试规范</td></tr>
+                    <tr><td><code>/finalrun-use-cli</code></td><td>运行测试</td><td>执行已生成的测试规范</td></tr>
+                    <tr><td><code>/finalrun-test-and-fix</code></td><td>诊断修复</td><td>自动"生成→运行→诊断→修复"循环，区分应用 bug 和测试问题</td></tr>
+                </tbody>
+            </table>
+            <div class="tip" style="margin-top: 16px;">
+                <div class="tip-title">自动触发</div>
+                <p>可在项目的 <code>AGENTS.md</code> 中配置自动触发，让 AI 编码代理在功能开发完成后自动生成并运行测试。</p>
+            </div>
+
+            <div class="warning">
+                <div class="warning-title">费用说明</div>
+                <p>FinalRun 本身完全开源免费（Apache-2.0 协议），但每次测试运行会调用你配置的 AI 提供商 API（Google Gemini / OpenAI / Claude），产生 API 调用费用。费用取决于测试复杂度和所选模型的定价。</p>
+            </div>
+
+            <!-- Stoat -->
+            <div class="tool-card" style="border-color: var(--accent); margin-top: 32px;">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b, #eab308);">St</div>
+                    <div>
+                        <div class="card-title">Stoat</div>
+                        <div class="card-subtitle">开源 · 随机模型 + 进化策略 · 崩溃检测</div>
+                    </div>
+                </div>
+                <p class="card-desc">Stoat（STochastic model App Tester）使用随机有限状态机和进化策略自动探索 Android 应用。在 1661 个 Google Play 热门应用中发现了 2110 个未知 crash（包括微信、Gmail 等）。</p>
+                <div class="features">
+                    <div class="feature-item">GUI 状态机自动建模</div>
+                    <div class="feature-item">进化策略优化测试路径</div>
+                    <div class="feature-item">自动检测 Crash 和 ANR</div>
+                    <div class="feature-item">比 Monkey 覆盖率高 17-31%</div>
+                    <div class="feature-item">发现 3 倍以上 unique crash</div>
+                    <div class="feature-item">完全开源免费</div>
+                </div>
+            </div>
+
+            <h3>2.3 Stoat</h3>
+
+            <h4>安装与使用 Stoat</h4>
+            <pre><code><span class="cm"># 克隆仓库</span>
+git clone https://github.com/tingsu/Stoat.git
+cd Stoat
+
+<span class="cm"># 环境要求：Ubuntu 14.04+, Android SDK (API 19+), Ruby</span>
+
+<span class="cm"># 运行 Stoat 对目标 APK 进行测试</span>
+./bin/stoat --app /path/to/app.apk \
+  --device emulator-5554 \
+  --timeout <span class="num">3600</span>
+
+<span class="cm"># 输出结构</span>
+<span class="cm"># output/</span>
+<span class="cm"># ├── crashes/             # 发现的崩溃</span>
+<span class="cm"># ├── coverage/            # 代码覆盖率</span>
+<span class="cm"># ├── model/               # GUI 状态机模型</span>
+<span class="cm"># │   └── fsm.dot          # 可视化状态机图</span>
+<span class="cm"># └── test_sequences/      # 测试事件序列</span></code><span class="lang-label">bash</span></pre>
+
+            <h3>2.4 推荐免费组合方案</h3>
+            <div class="decision-tree">最佳免费 AI 测试方案：
+│
+├─ 🔍 探索性崩溃检测
+│   ├─ Firebase Robo Test   → 每日运行，免费额度
+│   └─ Stoat               → 深度探索，完全免费
+│
+├─ 🔄 核心流程 E2E 测试
+│   └─ Maestro             → YAML 编写，完全免费
+│
+├─ 🤖 全 AI 自动化测试
+│   └─ FinalRun            → 自然语言驱动（需 LLM API 费用）
+│
+└─ 📊 综合策略
+    ├─ 开发阶段 → Maestro（关键路径）+ Firebase Robo（探索）
+    ├─ PR 阶段  → Maestro（回归测试）
+    └─ 每日构建 → FinalRun（AI 生成新测试）+ Stoat（深度探索）</div>
+
+            <h3>2.5 免费 vs 付费方案对比</h3>
+            <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr><th>维度</th><th>免费方案</th><th>付费方案</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>AI 自修复</td><td>FinalRun（视觉自适应）</td><td>Katalon / Testim / Mabl</td></tr>
+                    <tr><td>视觉回归</td><td>无免费方案</td><td>Applitools</td></tr>
+                    <tr><td>自然语言测试</td><td>FinalRun</td><td>Functionize / Virtuoso</td></tr>
+                    <tr><td>探索性测试</td><td>Firebase Robo + Stoat</td><td>Kobiton Scriptless</td></tr>
+                    <tr><td>多设备兼容</td><td>Firebase 免费额度（有限）</td><td>Sauce Labs / Kobiton</td></tr>
+                    <tr><td>维护成本</td><td style="color:var(--accent)">较高（需自行维护）</td><td style="color:var(--success)">较低（平台托管）</td></tr>
+                    <tr><td>适合团队</td><td>小团队 / 个人开发者 / 创业公司</td><td>中大型团队 / 企业</td></tr>
+                </tbody>
+            </table>
+            </div>
+
         </section>
-
         <!-- ==================== Maestro ==================== -->
-        <section id="maestro">
+        <section id="ch3-maestro">
+            <h2>3、Maestro</h2>
+
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">M</div>
@@ -1037,9 +1149,125 @@ maestro test --device emulator-5554 tests/login_test.yaml
 <span class="cm"># 录制测试（交互式）</span>
 maestro record tests/recorded_test.yaml</code><span class="lang-label">bash</span></pre>
         </section>
+        <!-- ==================== Firebase ==================== -->
+        <section id="ch4-firebase">
+            <h2>4、Firebase Test Lab + Robo Test</h2>
 
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ff9800, #f44336);">🔥</div>
+                    <div>
+                        <div class="card-title">Firebase Test Lab + Robo Test</div>
+                        <div class="card-subtitle">Google 官方 · AI 自动探索测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">Firebase Test Lab 是 Google 官方提供的云端测试基础设施。其中 Robo Test 是一个 AI 驱动的自动探索性测试工具，无需编写任何测试脚本，AI 会自动爬取应用的 UI 界面，发现崩溃和异常。</p>
+                <div class="features">
+                    <div class="feature-item">AI 自动探索 UI 路径</div>
+                    <div class="feature-item">智能表单填写</div>
+                    <div class="feature-item">崩溃和 ANR 自动检测</div>
+                    <div class="feature-item">测试截图和录屏</div>
+                    <div class="feature-item">性能指标收集</div>
+                    <div class="feature-item">每天 15 次免费虚拟设备测试</div>
+                </div>
+            </div>
+
+            <h3>4.1 环境搭建</h3>
+            <pre><code><span class="cm"># 安装 Google Cloud SDK</span>
+curl https://sdk.cloud.google.com | bash
+exec -l $SHELL
+
+<span class="cm"># 初始化并登录</span>
+gcloud init
+gcloud auth login
+
+<span class="cm"># 安装 Firebase CLI</span>
+npm install -g firebase-tools
+firebase login</code><span class="lang-label">bash</span></pre>
+
+            <h3>4.2 gcloud CLI 执行测试</h3>
+            <pre><code><span class="cm"># 基础 Robo 测试</span>
+gcloud firebase test android run \
+  --type robo \
+  --app app/build/outputs/apk/debug/app-debug.apk \
+  --device model=Pixel6,version=33,locale=zh_CN,orientation=portrait \
+  --timeout 300s
+
+<span class="cm"># 多设备并行测试</span>
+gcloud firebase test android run \
+  --type robo \
+  --app app-debug.apk \
+  --device model=Pixel6,version=33 \
+  --device model=Pixel7,version=34 \
+  --device model=oriole,version=31 \
+  --timeout 600s \
+  --results-dir my-test-results</code><span class="lang-label">bash</span></pre>
+
+            <h3>4.3 Robo 引导脚本</h3>
+            <pre><code>{
+  <span class="str">"steps"</span>: [
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_CLICKED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/login_button"</span>
+      }]
+    },
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_TEXT_CHANGED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/username_input"</span>
+      }],
+      <span class="str">"replacementText"</span>: <span class="str">"testuser@example.com"</span>
+    },
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_TEXT_CHANGED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/password_input"</span>
+      }],
+      <span class="str">"replacementText"</span>: <span class="str">"TestPass123!"</span>
+    },
+    {
+      <span class="str">"eventType"</span>: <span class="str">"VIEW_CLICKED"</span>,
+      <span class="str">"elementDescriptors"</span>: [{
+        <span class="str">"resourceId"</span>: <span class="str">"com.example.app:id/submit_button"</span>
+      }]
+    }
+  ]
+}</code><span class="lang-label">JSON</span></pre>
+
+            <h3>4.4 CI/CD 集成</h3>
+            <pre><code><span class="cm"># .github/workflows/firebase-test.yml</span>
+<span class="tag">name</span>: Firebase Robo Test
+<span class="tag">on</span>:
+  <span class="tag">push</span>:
+    <span class="tag">branches</span>: [main, develop]
+
+<span class="tag">jobs</span>:
+  <span class="tag">robo-test</span>:
+    <span class="tag">runs-on</span>: ubuntu-latest
+    <span class="tag">steps</span>:
+      - <span class="tag">uses</span>: actions/checkout@v4
+
+      - <span class="tag">name</span>: Build Debug APK
+        <span class="tag">run</span>: ./gradlew assembleDebug
+
+      - <span class="tag">name</span>: Authenticate to Google Cloud
+        <span class="tag">uses</span>: google-github-actions/auth@v2
+        <span class="tag">with</span>:
+          <span class="tag">credentials_json</span>: ${{ secrets.GCP_SA_KEY }}
+
+      - <span class="tag">name</span>: Run Robo Test
+        <span class="tag">run</span>: |
+          gcloud firebase test android run \
+            --type robo \
+            --app app/build/outputs/apk/debug/app-debug.apk \
+            --device model=Pixel6,version=33,locale=zh_CN \
+            --timeout 300s</code><span class="lang-label">YAML</span></pre>
+        </section>
         <!-- ==================== Applitools ==================== -->
-        <section id="applitools">
+        <section id="ch5-applitools">
+            <h2>5、Applitools</h2>
+
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">👁</div>
@@ -1059,7 +1287,7 @@ maestro record tests/recorded_test.yaml</code><span class="lang-label">bash</spa
                 </div>
             </div>
 
-            <h3>4.1 Gradle 配置</h3>
+            <h3>5.1 Gradle 配置</h3>
             <pre><code><span class="cm">// app/build.gradle</span>
 <span class="kw">dependencies</span> {
     androidTestImplementation <span class="str">'com.applitools:eyes-android-espresso:5.+'</span>
@@ -1068,7 +1296,7 @@ maestro record tests/recorded_test.yaml</code><span class="lang-label">bash</spa
     androidTestImplementation <span class="str">'androidx.test:rules:1.5.0'</span>
 }</code><span class="lang-label">Groovy</span></pre>
 
-            <h3>4.2 Espresso + Applitools 测试</h3>
+            <h3>5.2 Espresso + Applitools 测试</h3>
             <pre><code><span class="cm">// VisualRegressionTest.kt</span>
 <span class="kw">@RunWith</span>(AndroidJUnit4::<span class="kw">class</span>)
 <span class="kw">class</span> <span class="type">VisualRegressionTest</span> {
@@ -1118,9 +1346,10 @@ maestro record tests/recorded_test.yaml</code><span class="lang-label">bash</spa
     }
 }</code><span class="lang-label">Kotlin</span></pre>
         </section>
-
         <!-- ==================== Katalon ==================== -->
-        <section id="katalon">
+        <section id="ch6-katalon">
+            <h2>6、Katalon Studio</h2>
+
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #059669, #10b981);">K</div>
@@ -1140,7 +1369,7 @@ maestro record tests/recorded_test.yaml</code><span class="lang-label">bash</spa
                 </div>
             </div>
 
-            <h3>5.1 Groovy 脚本示例</h3>
+            <h3>6.1 Groovy 脚本示例</h3>
             <pre><code><span class="cm">// Tests/Mobile/LoginTest.groovy</span>
 <span class="kw">import static</span> com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 <span class="kw">import</span> com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords <span class="kw">as</span> Mobile
@@ -1180,7 +1409,7 @@ Mobile.verifyElementText(
 Mobile.takeScreenshot(<span class="str">'Screenshots/login_success.png'</span>)
 Mobile.closeApplication()</code><span class="lang-label">Groovy</span></pre>
 
-            <h3>5.2 数据驱动测试</h3>
+            <h3>6.2 数据驱动测试</h3>
             <pre><code><span class="cm">// Tests/Mobile/DataDrivenLogin.groovy</span>
 <span class="kw">import</span> com.kms.katalon.core.testdata.TestDataFactory
 
@@ -1208,9 +1437,12 @@ TestData testData = TestDataFactory.findTestData(<span class="str">'Data Files/L
     Mobile.closeApplication()
 }</code><span class="lang-label">Groovy</span></pre>
         </section>
-
         <!-- ==================== Test.ai ==================== -->
-        <section id="testai">
+        <section id="ch7-tools">
+            <h2>7、其他 AI 测试工具（简介）</h2>
+            <p>本章汇总其他常见 AI 测试平台，保留核心特点与关键示例，便于快速横向评估。</p>
+
+            <h3>7.1 Test.ai</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">AI</div>
@@ -1240,11 +1472,9 @@ classifier = TestAiClassifier(driver)
 login_button = classifier.find_element(<span class="str">"login_button"</span>)
 login_button.click()
 
-username_field = classifier.find_element(<span class="str">"text_field"</span>, index=<span class="num">0</span>)
-username_field.send_keys(<span class="str">"testuser@example.com"</span>)
-
-password_field = classifier.find_element(<span class="str">"text_field"</span>, index=<span class="num">1</span>)
-password_field.send_keys(<span class="str">"TestPass123!"</span>)
+fields = classifier.find_elements(<span class="str">"text_field"</span>)
+fields[<span class="num">0</span>].send_keys(<span class="str">"testuser@example.com"</span>)
+fields[<span class="num">1</span>].send_keys(<span class="str">"TestPass123!"</span>)
 
 submit_button = classifier.find_element(<span class="str">"submit_button"</span>)
 submit_button.click()
@@ -1254,7 +1484,8 @@ driver.quit()</code><span class="lang-label">Python</span></pre>
         </section>
 
         <!-- ==================== Testim ==================== -->
-        <section id="testim">
+        <section id="ch7-testim">
+            <h3>7.2 Testim</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">T</div>
@@ -1282,7 +1513,8 @@ testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
         </section>
 
         <!-- ==================== Mabl ==================== -->
-        <section id="mabl">
+        <section id="ch7-mabl">
+            <h3>7.3 Mabl</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">m</div>
@@ -1313,7 +1545,8 @@ mabl deployments await DEPLOYMENT_ID</code><span class="lang-label">bash</span><
         </section>
 
         <!-- ==================== Functionize ==================== -->
-        <section id="functionize">
+        <section id="ch7-functionize">
+            <h3>7.4 Functionize</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #dc2626, #f97316);">F</div>
@@ -1358,7 +1591,8 @@ execution_id = response.json()[<span class="str">"execution_id"</span>]</code><s
         </section>
 
         <!-- ==================== Sauce Labs ==================== -->
-        <section id="saucelabs">
+        <section id="ch7-saucelabs">
+            <h3>7.5 Sauce Labs</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #e11d48, #be123c);">S</div>
@@ -1405,7 +1639,8 @@ saucectl run --suite <span class="str">"Android Smoke Tests"</span></code><span 
         </section>
 
         <!-- ==================== 其他工具简介 ==================== -->
-        <section id="autify">
+        <section id="ch7-autify">
+            <h3>7.6 Autify</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">A</div>
@@ -1427,7 +1662,8 @@ autify mobile test-plan run \
   --wait</code><span class="lang-label">bash</span></pre>
         </section>
 
-        <section id="qawolf">
+        <section id="ch7-qawolf">
+            <h3>7.7 QA Wolf</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #16a34a, #22c55e);">QA</div>
@@ -1444,7 +1680,8 @@ autify mobile test-plan run \
             </div>
         </section>
 
-        <section id="virtuoso">
+        <section id="ch7-virtuoso">
+            <h3>7.8 Virtuoso</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">V</div>
@@ -1467,7 +1704,8 @@ Steps:
 7. Check that the user avatar is visible</code><span class="lang-label">NLP</span></pre>
         </section>
 
-        <section id="kobiton">
+        <section id="ch7-kobiton">
+            <h3>7.9 Kobiton</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);">KB</div>
@@ -1506,246 +1744,11 @@ welcome = driver.find_element_by_accessibility_id(<span class="str">'welcome_tex
 <span class="kw">assert</span> <span class="str">'欢迎'</span> <span class="kw">in</span> welcome.text
 driver.quit()</code><span class="lang-label">Python</span></pre>
         </section>
-
-        <!-- ==================== 免费/开源 AI 测试工具 ==================== -->
-        <section id="opensource-ai">
-            <h2>十五、免费/开源 AI 自动化测试工具</h2>
-            <p>本章节聚焦于<strong>完全免费或开源</strong>的 AI 驱动测试方案，适合预算有限但希望利用 AI 能力的团队。</p>
-
-            <h3>15.1 免费/开源方案对比</h3>
-            <div style="overflow-x:auto">
-            <table>
-                <thead>
-                    <tr>
-                        <th>工具</th>
-                        <th>AI 能力</th>
-                        <th>开源/免费</th>
-                        <th>适用场景</th>
-                        <th>GitHub</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>FinalRun</td><td>计算机视觉 + NLP</td><td>开源（需 LLM API 费用）</td><td>全 AI 自动化测试 <strong>🏆 Benchmark 第1名 (97.4%)</strong></td><td><a href="https://github.com/final-run/finalrun-agent" style="color:var(--secondary)">finalrun-agent</a></td></tr>
-                    <tr><td>Stoat</td><td>随机模型 + 进化策略</td><td>完全开源</td><td>崩溃检测/探索测试</td><td><a href="https://github.com/tingsu/Stoat" style="color:var(--secondary)">Stoat</a></td></tr>
-                    <tr><td>Maestro</td><td>AI 辅助定位</td><td>完全开源</td><td>端到端流程测试</td><td><a href="https://github.com/mobile-dev-inc/maestro" style="color:var(--secondary)">maestro</a></td></tr>
-                    <tr><td>Firebase Robo</td><td>AI 自动探索</td><td>免费额度</td><td>探索性测试</td><td>Google 官方</td></tr>
-                </tbody>
-            </table>
-            </div>
-
-            <!-- FinalRun -->
-            <div class="tool-card" style="border-color: var(--success);">
-                <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #10b981, #34d399);">FR</div>
-                    <div>
-                        <div class="card-title">FinalRun</div>
-                        <div class="card-subtitle">开源 · AI 移动应用测试代理 · 计算机视觉 + NLP</div>
-                    </div>
-                </div>
-                <p class="card-desc">FinalRun 是一个开源的 AI 驱动命令行工具，用于自动化测试 Android 和 iOS 移动应用。开发者使用自然语言编写 YAML 格式的测试规范，AI 模型会在模拟器或真机上自动执行点击、滑动、输入等操作，并生成详细的测试报告。</p>
-
-                <div class="tip">
-                    <div class="tip-title">🏆 Benchmark 表现</div>
-                    <p>FinalRun 在 <strong>Android World Benchmark</strong>（116 个真实 Android 任务）上取得了 <strong>97.4%</strong> 的成功率，位居排行榜第一，使用 Gemini 3 flash + Gemini 3 flash lite 完成了 113 个任务，仅 3 个失败。<br><br>
-                    <table>
-                        <thead><tr><th>排名</th><th>工具</th><th>模型</th><th>得分</th></tr></thead>
-                        <tbody>
-                            <tr style="background:rgba(16,185,129,0.08)"><td><strong>🏆 1</strong></td><td><strong>FinalRun</strong></td><td>Gemini 3 flash, Gemini 3 flash lite</td><td><strong>97.4%</strong></td></tr>
-                            <tr><td>2</td><td>AutoDevice</td><td>gemini 3 pro, sonnet 4.5</td><td>94.8%</td></tr>
-                            <tr><td>3</td><td>DroidRun</td><td>GPT5, Gemini 2.5 Pro</td><td>91.4%</td></tr>
-                            <tr><td>4</td><td>mobile-use</td><td>Gemini 2.5 pro, GPT-5 nano</td><td>91.4%</td></tr>
-                            <tr><td>5</td><td>Surfer 2</td><td>GPT-o3, holo1.5-72b</td><td>87.1%</td></tr>
-                            <tr><td>6</td><td>gbox ai</td><td>Sonnet 4.5</td><td>86.2%</td></tr>
-                        </tbody>
-                    </table>
-                    3 个失败任务：OsmAndTrack（地图追踪）、RecipeDeleteDuplicateRecipes3（复杂食谱查重）、RetroPlaylistDuration（播放列表时长计算）。<br>
-                    <small>数据来源：<a href="https://finalrun.app/benchmark" target="_blank" style="color:var(--secondary)">finalrun.app/benchmark</a></small></p>
-                </div>
-
-                <div class="features">
-                    <div class="feature-item">自然语言编写测试规范</div>
-                    <div class="feature-item">计算机视觉定位元素</div>
-                    <div class="feature-item">UI 变化后自动适配</div>
-                    <div class="feature-item">失败自动生成调试 artifact</div>
-                    <div class="feature-item">跨平台 Android/iOS</div>
-                    <div class="feature-item">支持 Gemini/OpenAI/Claude</div>
-                    <div class="feature-item">AI 编码工具集成</div>
-                    <div class="feature-item">Apache-2.0 开源协议</div>
-                </div>
-            </div>
-
-            <h4>安装 FinalRun</h4>
-            <pre><code><span class="cm"># macOS / Linux 一键安装</span>
-curl -fsSL https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.sh | bash
-
-<span class="cm"># Windows (PowerShell)</span>
-irm https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.ps1 | iex
-
-<span class="cm"># 验证安装</span>
-finalrun --version</code><span class="lang-label">bash</span></pre>
-
-            <h4>配置 AI 提供商</h4>
-            <pre><code><span class="cm"># 在项目根目录创建 .env 文件，选择一个 AI 提供商：</span>
-
-<span class="cm"># 方式一：Google Gemini（推荐，性价比高）</span>
-<span class="kw">echo</span> <span class="str">"GOOGLE_API_KEY=your-key-here"</span> > .env
-
-<span class="cm"># 方式二：OpenAI</span>
-<span class="kw">echo</span> <span class="str">"OPENAI_API_KEY=your-key-here"</span> > .env
-
-<span class="cm"># 方式三：Anthropic Claude</span>
-<span class="kw">echo</span> <span class="str">"ANTHROPIC_API_KEY=your-key-here"</span> > .env</code><span class="lang-label">bash</span></pre>
-
-            <h4>支持的 AI 提供商</h4>
-            <table>
-                <thead><tr><th>提供商</th><th>环境变量</th><th>说明</th></tr></thead>
-                <tbody>
-                    <tr><td>Google Gemini</td><td><code>GOOGLE_API_KEY</code></td><td>推荐，成本较低</td></tr>
-                    <tr><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td><td>GPT 系列模型</td></tr>
-                    <tr><td>Anthropic Claude</td><td><code>ANTHROPIC_API_KEY</code></td><td>Claude 系列模型</td></tr>
-                </tbody>
-            </table>
-
-            <h4>编写测试（自然语言 YAML）</h4>
-            <pre><code><span class="cm"># tests/login/spec.yaml</span>
-<span class="tag">name</span>: 用户登录验证
-<span class="tag">app</span>: com.example.myapp
-
-<span class="tag">setup</span>:
-  - 启动应用
-
-<span class="tag">steps</span>:
-  - 点击登录按钮
-  - 在邮箱输入框中输入 <span class="str">"testuser@example.com"</span>
-  - 在密码输入框中输入 <span class="str">"TestPass123!"</span>
-  - 点击提交按钮
-
-<span class="tag">expected</span>:
-  - 首页界面可见
-  - 屏幕上显示用户名 <span class="str">"testuser"</span></code><span class="lang-label">YAML</span></pre>
-
-            <h4>运行测试</h4>
-            <pre><code><span class="cm"># 运行单个测试</span>
-finalrun test tests/login/spec.yaml \
-  --platform android \
-  --model google/gemini-2.5-flash
-
-<span class="cm"># 运行测试套件</span>
-finalrun suite tests/auth_suite.yaml \
-  --platform android \
-  --model google/gemini-2.5-flash
-
-<span class="cm"># 测试失败时自动生成的 artifact 结构：</span>
-<span class="cm"># tests/login/</span>
-<span class="cm"># ├── result.json          # 测试结果详情</span>
-<span class="cm"># ├── actions/             # AI 执行的每一步记录</span>
-<span class="cm"># ├── screenshots/         # 每步截图</span>
-<span class="cm"># ├── device.log           # 设备日志</span>
-<span class="cm"># └── video.mp4            # 测试录屏</span></code><span class="lang-label">bash</span></pre>
-
-            <h4>AI 编码工具集成（自动生成→运行→修复循环）</h4>
-            <p>FinalRun 提供三个核心 AI 技能，可与 Cursor、Claude Code 等编码工具联动：</p>
-            <table>
-                <thead><tr><th>技能</th><th>功能</th><th>说明</th></tr></thead>
-                <tbody>
-                    <tr><td><code>/finalrun-generate-test</code></td><td>生成测试</td><td>读取应用源码，自动推断应用身份，生成完整测试规范</td></tr>
-                    <tr><td><code>/finalrun-use-cli</code></td><td>运行测试</td><td>执行已生成的测试规范</td></tr>
-                    <tr><td><code>/finalrun-test-and-fix</code></td><td>诊断修复</td><td>自动"生成→运行→诊断→修复"循环，区分应用 bug 和测试问题</td></tr>
-                </tbody>
-            </table>
-            <div class="tip" style="margin-top: 16px;">
-                <div class="tip-title">自动触发</div>
-                <p>可在项目的 <code>AGENTS.md</code> 中配置自动触发，让 AI 编码代理在功能开发完成后自动生成并运行测试。</p>
-            </div>
-
-            <div class="warning">
-                <div class="warning-title">费用说明</div>
-                <p>FinalRun 本身完全开源免费（Apache-2.0 协议），但每次测试运行会调用你配置的 AI 提供商 API（Google Gemini / OpenAI / Claude），产生 API 调用费用。费用取决于测试复杂度和所选模型的定价。</p>
-            </div>
-
-            <!-- Stoat -->
-            <div class="tool-card" style="border-color: var(--accent); margin-top: 32px;">
-                <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #f59e0b, #eab308);">St</div>
-                    <div>
-                        <div class="card-title">Stoat</div>
-                        <div class="card-subtitle">开源 · 随机模型 + 进化策略 · 崩溃检测</div>
-                    </div>
-                </div>
-                <p class="card-desc">Stoat（STochastic model App Tester）使用随机有限状态机和进化策略自动探索 Android 应用。在 1661 个 Google Play 热门应用中发现了 2110 个未知 crash（包括微信、Gmail 等）。</p>
-                <div class="features">
-                    <div class="feature-item">GUI 状态机自动建模</div>
-                    <div class="feature-item">进化策略优化测试路径</div>
-                    <div class="feature-item">自动检测 Crash 和 ANR</div>
-                    <div class="feature-item">比 Monkey 覆盖率高 17-31%</div>
-                    <div class="feature-item">发现 3 倍以上 unique crash</div>
-                    <div class="feature-item">完全开源免费</div>
-                </div>
-            </div>
-
-            <h4>安装与使用 Stoat</h4>
-            <pre><code><span class="cm"># 克隆仓库</span>
-git clone https://github.com/tingsu/Stoat.git
-cd Stoat
-
-<span class="cm"># 环境要求：Ubuntu 14.04+, Android SDK (API 19+), Ruby</span>
-
-<span class="cm"># 运行 Stoat 对目标 APK 进行测试</span>
-./bin/stoat --app /path/to/app.apk \
-  --device emulator-5554 \
-  --timeout <span class="num">3600</span>
-
-<span class="cm"># 输出结构</span>
-<span class="cm"># output/</span>
-<span class="cm"># ├── crashes/             # 发现的崩溃</span>
-<span class="cm"># ├── coverage/            # 代码覆盖率</span>
-<span class="cm"># ├── model/               # GUI 状态机模型</span>
-<span class="cm"># │   └── fsm.dot          # 可视化状态机图</span>
-<span class="cm"># └── test_sequences/      # 测试事件序列</span></code><span class="lang-label">bash</span></pre>
-
-            <h3>15.2 推荐免费组合方案</h3>
-            <div class="decision-tree">最佳免费 AI 测试方案：
-│
-├─ 🔍 探索性崩溃检测
-│   ├─ Firebase Robo Test   → 每日运行，免费额度
-│   └─ Stoat               → 深度探索，完全免费
-│
-├─ 🔄 核心流程 E2E 测试
-│   └─ Maestro             → YAML 编写，完全免费
-│
-├─ 🤖 全 AI 自动化测试
-│   └─ FinalRun            → 自然语言驱动（需 LLM API 费用）
-│
-└─ 📊 综合策略
-    ├─ 开发阶段 → Maestro（关键路径）+ Firebase Robo（探索）
-    ├─ PR 阶段  → Maestro（回归测试）
-    └─ 每日构建 → FinalRun（AI 生成新测试）+ Stoat（深度探索）</div>
-
-            <h3>15.3 免费 vs 付费方案对比</h3>
-            <div style="overflow-x:auto">
-            <table>
-                <thead>
-                    <tr><th>维度</th><th>免费方案</th><th>付费方案</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>AI 自修复</td><td>FinalRun（视觉自适应）</td><td>Katalon / Testim / Mabl</td></tr>
-                    <tr><td>视觉回归</td><td>无免费方案</td><td>Applitools</td></tr>
-                    <tr><td>自然语言测试</td><td>FinalRun</td><td>Functionize / Virtuoso</td></tr>
-                    <tr><td>探索性测试</td><td>Firebase Robo + Stoat</td><td>Kobiton Scriptless</td></tr>
-                    <tr><td>多设备兼容</td><td>Firebase 免费额度（有限）</td><td>Sauce Labs / Kobiton</td></tr>
-                    <tr><td>维护成本</td><td style="color:var(--accent)">较高（需自行维护）</td><td style="color:var(--success)">较低（平台托管）</td></tr>
-                    <tr><td>适合团队</td><td>小团队 / 个人开发者 / 创业公司</td><td>中大型团队 / 企业</td></tr>
-                </tbody>
-            </table>
-            </div>
-
-        </section>
-
         <!-- ==================== 综合测试方案 ==================== -->
-        <section id="testing-plan">
-            <h2>十六、综合测试方案设计</h2>
+        <section id="ch8-testing-plan">
+            <h2>8、综合测试方案设计</h2>
 
-            <h3>测试金字塔</h3>
+            <h3>8.1 测试金字塔</h3>
             <div class="pyramid">
                 <div class="pyramid-level py-1">E2E 测试 — Maestro / Appium（少量）</div>
                 <div class="pyramid-level py-2">集成测试 — Espresso + Applitools（适量）</div>
@@ -1753,7 +1756,7 @@ cd Stoat
                 <div class="pyramid-level py-4">AI 探索性测试 — Firebase Robo Test（持续运行）</div>
             </div>
 
-            <h3>完整测试方案</h3>
+            <h3>8.2 完整测试方案</h3>
 
             <div class="timeline">
                 <div class="timeline-item">
@@ -1797,7 +1800,7 @@ cd Stoat
                 </div>
             </div>
 
-            <h3>CI/CD 完整集成流水线</h3>
+            <h3>8.3 CI/CD 完整集成流水线</h3>
             <pre><code><span class="cm"># .github/workflows/complete-test-pipeline.yml</span>
 <span class="tag">name</span>: Complete Android Test Pipeline
 <span class="tag">on</span>:
@@ -1859,7 +1862,7 @@ cd Stoat
     <span class="tag">steps</span>:
       - <span class="tag">run</span>: saucectl run</code><span class="lang-label">YAML</span></pre>
 
-            <h3>登录模块测试矩阵</h3>
+            <h3>8.4 登录模块测试矩阵</h3>
             <table>
                 <thead>
                     <tr><th>测试场景</th><th>测试类型</th><th>工具</th><th>优先级</th></tr>
@@ -1879,10 +1882,9 @@ cd Stoat
                 </tbody>
             </table>
         </section>
-
         <!-- ==================== 决策树 ==================== -->
-        <section id="decision-tree">
-            <h2>十七、工具选型决策树</h2>
+        <section id="ch9-decision-tree">
+            <h2>9、工具选型决策树</h2>
             <div class="decision-tree">你需要什么类型的测试？
 │
 ├─ 🔍 探索性测试（不写脚本）
@@ -1908,116 +1910,16 @@ cd Stoat
     ├─ 少量预算   → <strong>Katalon Free</strong> + <strong>Firebase</strong>
     └─ 全 AI 自动化 → <strong>FinalRun</strong>（开源，需 LLM API 费用）</div>
         </section>
-
-        <!-- ==================== 最佳实践 ==================== -->
-        <section id="best-practices">
-            <h2>十八、最佳实践</h2>
-
-            <h3>测试编写</h3>
-            <div class="tip">
-                <div class="tip-title">最佳实践清单</div>
-                <ol>
-                    <li><strong>保持测试独立</strong>：每个测试用例独立运行，不依赖其他测试结果</li>
-                    <li><strong>使用有意义的断言</strong>：不仅检查元素存在，还要验证内容正确</li>
-                    <li><strong>避免硬编码等待</strong>：使用智能等待而非 <code>sleep()</code></li>
-                    <li><strong>测试数据隔离</strong>：每次测试使用独立的测试数据</li>
-                    <li><strong>合理分层</strong>：遵循测试金字塔，不要所有测试都写成 E2E</li>
-                </ol>
-            </div>
-
-            <h3>AI 工具使用</h3>
-            <div class="warning">
-                <div class="warning-title">注意事项</div>
-                <ol>
-                    <li><strong>基线管理</strong>：首次运行后仔细审核 AI 生成的基线</li>
-                    <li><strong>逐步扩大范围</strong>：先在关键路径使用 AI 测试，再逐步扩展</li>
-                    <li><strong>定期审核 Self-Healing</strong>：检查 AI 自动修复的定位器是否正确</li>
-                    <li><strong>结合手动测试</strong>：AI 测试不能完全替代人工判断</li>
-                    <li><strong>监控误报率</strong>：过高的误报率说明配置需要调整</li>
-                </ol>
-            </div>
-
-            <h3>CI/CD 集成</h3>
-            <div class="tip">
-                <div class="tip-title">集成建议</div>
-                <ol>
-                    <li><strong>分级执行</strong>：快速测试在 PR 时运行，完整回归在 main 分支运行</li>
-                    <li><strong>并行化</strong>：利用多设备并行减少执行时间</li>
-                    <li><strong>失败即阻断</strong>：关键测试失败应阻止合并</li>
-                    <li><strong>结果可视化</strong>：将测试结果集成到 Dashboard</li>
-                    <li><strong>定期清理</strong>：移除不再需要的测试，保持套件精简</li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- ==================== FAQ ==================== -->
-        <section id="faq">
-            <h2>常见问题</h2>
-
-            <div class="faq-item">
-                <div class="faq-q" onclick="toggleFaq(this)">AI 测试工具能完全替代传统测试框架吗？</div>
-                <div class="faq-a">
-                    <p>不能。AI 工具最适合作为<strong>补充</strong>，而非替代。传统框架（Espresso、JUnit）在单元测试和确定性验证方面仍然不可替代。推荐组合：</p>
-                    <ul>
-                        <li>单元测试 → JUnit（确定性、快速）</li>
-                        <li>UI 测试 → Espresso + AI 视觉验证</li>
-                        <li>E2E 测试 → Maestro / AI 工具</li>
-                        <li>探索测试 → Firebase Robo / AI 探索</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q" onclick="toggleFaq(this)">如何评估 AI 测试工具的 ROI？</div>
-                <div class="faq-a">
-                    <p>关注以下指标：</p>
-                    <ul>
-                        <li>测试维护时间减少百分比</li>
-                        <li>Self-Healing 成功率</li>
-                        <li>缺陷逃逸率变化</li>
-                        <li>测试覆盖率提升</li>
-                        <li>测试执行总时间</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q" onclick="toggleFaq(this)">AI Self-Healing 可靠吗？</div>
-                <div class="faq-a">
-                    <p>在大多数简单场景下可靠（如 ID 变化、文本微调）。但对于大幅 UI 重构，仍需人工介入。建议定期审核 Self-Healing 日志，设置修复次数阈值。</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q" onclick="toggleFaq(this)">选择云端测试还是本地测试？</div>
-                <div class="faq-a">
-                    <p><strong>本地测试</strong>：开发调试、快速反馈、隐私敏感场景。<br><strong>云端测试</strong>：多设备覆盖、CI/CD 集成、团队协作场景。</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q" onclick="toggleFaq(this)">如何处理动态内容（如时间戳、广告）？</div>
-                <div class="faq-a">
-                    <ul>
-                        <li>Applitools：使用 <code>ignore region</code> 排除动态区域</li>
-                        <li>Maestro：使用正则匹配 <code>regex: true</code></li>
-                        <li>Katalon：配置动态属性过滤</li>
-                        <li>通用方案：测试前设置固定的测试数据</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
         <!-- ==================== 十九、Benchmark 排行榜 ==================== -->
-        <section id="benchmark-leaderboard">
-            <h2>十九、AI 移动端测试代理全景 — Android World Benchmark 排行榜</h2>
+        <section id="ch10-benchmark">
+            <h2>10、AI 移动端测试代理排行榜</h2>
 
             <div class="tip">
                 <p>本节介绍 Android World Benchmark（116 个真实 Android 任务）排行榜上的 AI 移动端测试代理工具。<br>
                 数据来源：<a href="https://docs.google.com/spreadsheets/d/1cchzP9dlTZ3WXQTfYNhh3avxoLipqHN75v1Tb86uhHo/edit?gid=0#gid=0" target="_blank" style="color:var(--secondary)">Android World 官方 Leaderboard</a> · <a href="https://github.com/google-research/android_world" target="_blank" style="color:var(--secondary)">Android World 代码</a> · <a href="https://arxiv.org/abs/2405.14573" target="_blank" style="color:var(--secondary)">Android World 论文</a> · <a href="https://finalrun.app/benchmark" target="_blank" style="color:var(--secondary)">FinalRun Benchmark 页</a></p>
             </div>
 
-            <h3>19.1 完整排行榜（Top 20）</h3>
+            <h3>10.1 完整排行榜（Top 20）</h3>
             <table>
                 <thead><tr><th>排名</th><th>工具/代理</th><th>类型</th><th>开源</th><th>模型</th><th>得分</th><th>屏幕表示</th></tr></thead>
                 <tbody>
@@ -2044,7 +1946,7 @@ cd Stoat
                 </tbody>
             </table>
 
-            <h3>19.2 核心工具详细介绍</h3>
+            <h3>10.2 核心工具详细介绍</h3>
 
             <div class="tool-card">
                 <div class="card-header"><div class="card-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);font-size:18px;">AGI</div><div><div class="card-title">AGI-0</div><div class="card-subtitle">闭源商用 AI agent · 纯截图输入 · 97.4%</div></div></div>
@@ -2109,7 +2011,7 @@ cd Stoat
                 <p style="margin-top:10px;"><a href="https://github.com/google-research/android_world" target="_blank" style="color:var(--secondary)">GitHub →</a> · <a href="https://arxiv.org/abs/2405.14573" target="_blank" style="color:var(--secondary)">论文 →</a></p>
             </div>
 
-            <h3>19.3 趋势分析</h3>
+            <h3>10.3 趋势分析</h3>
             <div class="comparison-grid">
                 <div class="comp-card">
                     <h4>🏆 AI 超越人类基准</h4>
@@ -2129,7 +2031,7 @@ cd Stoat
                 </div>
             </div>
 
-            <h3>19.4 与本文其他工具的关系</h3>
+            <h3>10.4 与本文其他工具的关系</h3>
             <table>
                 <thead><tr><th>维度</th><th>传统 AI 测试工具（第2-14章）</th><th>AI 移动端测试代理（本节）</th></tr></thead>
                 <tbody>
@@ -2142,9 +2044,105 @@ cd Stoat
                 </tbody>
             </table>
         </section>
+        <!-- ==================== 最佳实践 ==================== -->
+        <section id="ch11-best-practices">
+            <h2>11、最佳实践</h2>
 
+            <h3>11.1 测试编写实践</h3>
+            <div class="tip">
+                <div class="tip-title">最佳实践清单</div>
+                <ol>
+                    <li><strong>保持测试独立</strong>：每个测试用例独立运行，不依赖其他测试结果</li>
+                    <li><strong>使用有意义的断言</strong>：不仅检查元素存在，还要验证内容正确</li>
+                    <li><strong>避免硬编码等待</strong>：使用智能等待而非 <code>sleep()</code></li>
+                    <li><strong>测试数据隔离</strong>：每次测试使用独立的测试数据</li>
+                    <li><strong>合理分层</strong>：遵循测试金字塔，不要所有测试都写成 E2E</li>
+                </ol>
+            </div>
+
+            <h3>11.2 AI 工具使用注意事项</h3>
+            <div class="warning">
+                <div class="warning-title">注意事项</div>
+                <ol>
+                    <li><strong>基线管理</strong>：首次运行后仔细审核 AI 生成的基线</li>
+                    <li><strong>逐步扩大范围</strong>：先在关键路径使用 AI 测试，再逐步扩展</li>
+                    <li><strong>定期审核 Self-Healing</strong>：检查 AI 自动修复的定位器是否正确</li>
+                    <li><strong>结合手动测试</strong>：AI 测试不能完全替代人工判断</li>
+                    <li><strong>监控误报率</strong>：过高的误报率说明配置需要调整</li>
+                </ol>
+            </div>
+
+            <h3>11.3 CI/CD 集成建议</h3>
+            <div class="tip">
+                <div class="tip-title">集成建议</div>
+                <ol>
+                    <li><strong>分级执行</strong>：快速测试在 PR 时运行，完整回归在 main 分支运行</li>
+                    <li><strong>并行化</strong>：利用多设备并行减少执行时间</li>
+                    <li><strong>失败即阻断</strong>：关键测试失败应阻止合并</li>
+                    <li><strong>结果可视化</strong>：将测试结果集成到 Dashboard</li>
+                    <li><strong>定期清理</strong>：移除不再需要的测试，保持套件精简</li>
+                </ol>
+            </div>
+        </section>
+        <!-- ==================== FAQ ==================== -->
+        <section id="ch12-faq">
+            <h2>12、常见问题</h2>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">AI 测试工具能完全替代传统测试框架吗？</div>
+                <div class="faq-a">
+                    <p>不能。AI 工具最适合作为<strong>补充</strong>，而非替代。传统框架（Espresso、JUnit）在单元测试和确定性验证方面仍然不可替代。推荐组合：</p>
+                    <ul>
+                        <li>单元测试 → JUnit（确定性、快速）</li>
+                        <li>UI 测试 → Espresso + AI 视觉验证</li>
+                        <li>E2E 测试 → Maestro / AI 工具</li>
+                        <li>探索测试 → Firebase Robo / AI 探索</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">如何评估 AI 测试工具的 ROI？</div>
+                <div class="faq-a">
+                    <p>关注以下指标：</p>
+                    <ul>
+                        <li>测试维护时间减少百分比</li>
+                        <li>Self-Healing 成功率</li>
+                        <li>缺陷逃逸率变化</li>
+                        <li>测试覆盖率提升</li>
+                        <li>测试执行总时间</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">AI Self-Healing 可靠吗？</div>
+                <div class="faq-a">
+                    <p>在大多数简单场景下可靠（如 ID 变化、文本微调）。但对于大幅 UI 重构，仍需人工介入。建议定期审核 Self-Healing 日志，设置修复次数阈值。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">选择云端测试还是本地测试？</div>
+                <div class="faq-a">
+                    <p><strong>本地测试</strong>：开发调试、快速反馈、隐私敏感场景。<br><strong>云端测试</strong>：多设备覆盖、CI/CD 集成、团队协作场景。</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">如何处理动态内容（如时间戳、广告）？</div>
+                <div class="faq-a">
+                    <ul>
+                        <li>Applitools：使用 <code>ignore region</code> 排除动态区域</li>
+                        <li>Maestro：使用正则匹配 <code>regex: true</code></li>
+                        <li>Katalon：配置动态属性过滤</li>
+                        <li>通用方案：测试前设置固定的测试数据</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
         <!-- ==================== 附录 ==================== -->
-        <section>
+        <section id="appendix">
             <h2>附录</h2>
 
             <h3>A. 环境要求汇总</h3>
@@ -2191,7 +2189,6 @@ cd Stoat
                 </div>
             </div>
         </section>
-
         <!-- Footer -->
         <footer style="text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border);">
             <p>Android AI 自动化测试工具完全指南 · v1.1 · 2026年5月</p>
