@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenSpec 使用指南（中文）</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --bg2: #f2f0ea;
+    --surface: #ffffff;
+    --border: #e2dfd6;
+    --text: #1a1917;
+    --muted: #6b6860;
+    --accent: #2563eb;
+    --accent2: #0ea5e9;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --purple: #7c3aed;
+    --teal: #0d9488;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --tag-blue: #dbeafe;
+    --tag-blue-text: #1e40af;
+    --tag-green: #dcfce7;
+    --tag-green-text: #166534;
+    --tag-amber: #fef3c7;
+    --tag-amber-text: #92400e;
+    --tag-purple: #ede9fe;
+    --tag-purple-text: #5b21b6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Noto Serif SC', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  .hero {
+    background: var(--text);
+    color: #fff;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 80px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: #93c5fd;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 32px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 24px;
+    margin-bottom: 12px;
+    font-family: 'Courier New', monospace;
+  }
+  .sidebar a {
+    display: block;
+    padding: 8px 24px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover, .sidebar a.active {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: var(--bg);
+  }
+  .sidebar-section {
+    margin-top: 24px;
+  }
+
+  .main {
+    padding: 48px 56px;
+    max-width: 840px;
+  }
+
+  section {
+    margin-bottom: 64px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 32px 0 12px;
+    color: var(--text);
+  }
+
+  p {
+    margin-bottom: 16px;
+    color: #3a3835;
+  }
+
+  .callout {
+    background: var(--bg2);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  .callout.green { border-left-color: var(--green); }
+  .callout.amber { border-left-color: var(--amber); }
+  .callout.purple { border-left-color: var(--purple); }
+
+  .callout-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .callout.green .callout-label { color: var(--green); }
+  .callout.amber .callout-label { color: var(--amber); }
+  .callout.purple .callout-label { color: var(--purple); }
+  .callout:not([class*=' ']):not(.green):not(.amber):not(.purple) .callout-label { color: var(--accent); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px 24px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13.5px;
+    line-height: 1.7;
+    margin: 16px 0;
+    font-family: 'Courier New', monospace;
+  }
+
+  code {
+    background: var(--bg2);
+    color: var(--purple);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 13.5px;
+  }
+
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+  }
+  .tag.blue { background: var(--tag-blue); color: var(--tag-blue-text); }
+  .tag.green { background: var(--tag-green); color: var(--tag-green-text); }
+  .tag.amber { background: var(--tag-amber); color: var(--tag-amber-text); }
+  .tag.purple { background: var(--tag-purple); color: var(--tag-purple-text); }
+
+  .step-list {
+    counter-reset: steps;
+    list-style: none;
+    margin: 20px 0;
+  }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--text);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+  .step-content p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .cmd-table th {
+    background: var(--bg2);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .cmd-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .cmd-table tr:last-child td { border-bottom: none; }
+  .cmd-table code {
+    font-size: 12.5px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .flow-step {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .file-tree {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px 24px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 2;
+  }
+  .file-tree .dir { color: #89b4fa; }
+  .file-tree .file { color: #a6e3a1; }
+  .file-tree .comment { color: #585b70; }
+
+  .scenario {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .scenario-header {
+    background: var(--bg2);
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .scenario-body {
+    padding: 20px;
+  }
+  .chat-line {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .chat-who {
+    font-weight: 700;
+    min-width: 32px;
+    color: var(--accent);
+    font-family: 'Courier New', monospace;
+  }
+  .chat-who.ai { color: var(--green); }
+  .chat-text { color: #3a3835; line-height: 1.6; }
+  .chat-text code { font-size: 12px; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0;
+  }
+
+  .checklist {
+    list-style: none;
+    margin: 12px 0;
+  }
+  .checklist li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .checklist li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .warn-list {
+    list-style: none;
+    margin: 12px 0;
+  }
+  .warn-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .warn-list li::before {
+    content: '!';
+    background: var(--amber);
+    color: #fff;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .compare-table th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+  }
+  .compare-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table .head-col { font-weight: 600; color: var(--text); }
+
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 32px 24px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero { padding: 40px 24px; }
+    .hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">github.com/Fission-AI/OpenSpec</div>
+  <h1>OpenSpec<br><em>详细使用指南</em></h1>
+  <p class="hero-sub">面向 AI 编码助手的规格驱动开发（SDD）工具。在写一行代码之前，先和 AI 对齐需求。</p>
+</div>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-title">目录</div>
+    <div class="sidebar-section">
+      <a href="#overview">概述</a>
+      <a href="#install">安装与初始化</a>
+      <a href="#concepts">核心概念</a>
+    </div>
+    <div class="sidebar-title" style="margin-top:24px;">使用场景</div>
+    <div class="sidebar-section">
+      <a href="#legacy">老项目接入</a>
+      <a href="#new">新项目快速启动</a>
+    </div>
+    <div class="sidebar-title" style="margin-top:24px;">工作流</div>
+    <div class="sidebar-section">
+      <a href="#workflow-core">核心工作流</a>
+      <a href="#workflow-expanded">完整工作流</a>
+      <a href="#commands">命令速查</a>
+      <a href="#tips">最佳实践</a>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- 概述 -->
+    <section id="overview">
+      <div class="section-eyebrow">01 · 概述</div>
+      <h2>为什么需要 OpenSpec？</h2>
+      <p>AI 编码助手功能强大，但如果需求只存在于聊天记录里，结果就会难以预测。OpenSpec 引入了一个轻量级的"规格层"，让你和 AI 在写代码之前就对要构建的内容达成一致。</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h4>🎯 先对齐，再开发</h4>
+          <p>人与 AI 在规格文档中约定好再动手写代码，减少方向性错误。</p>
+        </div>
+        <div class="card">
+          <h4>📁 变更有据可查</h4>
+          <p>每个功能变更都有独立文件夹，包含提案、规格、设计和任务清单。</p>
+        </div>
+        <div class="card">
+          <h4>🔄 灵活迭代</h4>
+          <p>可随时更新任何工件，没有严格的阶段门控，支持自由迭代。</p>
+        </div>
+        <div class="card">
+          <h4>🤖 支持 20+ AI 工具</h4>
+          <p>Claude Code、Cursor、Windsurf、Copilot、Gemini CLI 等主流工具全部支持。</p>
+        </div>
+      </div>
+
+      <div class="callout amber">
+        <div class="callout-label">模型推荐</div>
+        OpenSpec 与高推理能力模型配合效果最佳，官方推荐 <strong>Claude Opus 4.5</strong> 和 <strong>GPT-5.2</strong> 用于规划与实现阶段。
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 安装 -->
+    <section id="install">
+      <div class="section-eyebrow">02 · 安装与初始化</div>
+      <h2>快速上手</h2>
+
+      <h3>第一步：全局安装 CLI</h3>
+      <pre><code>npm install -g @fission-ai/openspec</code></pre>
+
+      <h3>第二步：在项目中初始化</h3>
+      <p>进入你的项目根目录，运行：</p>
+      <pre><code>openspec init</code></pre>
+      <p>初始化过程会显示动画欢迎界面，并让你通过多选菜单选择要配置的 AI 工具。已检测到的工具（如 <code>.claude/</code>、<code>.cursor/</code> 目录）会被自动预选。</p>
+
+      <div class="callout green">
+        <div class="callout-label">非交互式初始化（CI/CD 场景）</div>
+        <code>openspec init --tools claude,cursor --profile core</code><br>
+        支持 <code>all</code>（所有工具）、<code>none</code>（跳过工具配置）或逗号分隔的列表。
+      </div>
+
+      <h3>第三步：升级后刷新配置</h3>
+      <p>升级 CLI 版本后，在每个项目中运行以下命令重新生成 AI 指导文件，确保最新的斜杠命令处于激活状态：</p>
+      <pre><code>openspec update</code></pre>
+
+      <h3>目录结构说明</h3>
+      <div class="file-tree">
+        <span class="dir">openspec/</span><br>
+        &nbsp;&nbsp;<span class="dir">├── specs/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># 系统行为真实来源</span><br>
+        &nbsp;&nbsp;<span class="dir">│&nbsp;&nbsp; └── &lt;domain&gt;/</span><br>
+        &nbsp;&nbsp;<span class="file">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── spec.md</span><br>
+        &nbsp;&nbsp;<span class="dir">├── changes/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># 进行中的变更（每个变更一个文件夹）</span><br>
+        &nbsp;&nbsp;<span class="dir">│&nbsp;&nbsp; └── &lt;change-name&gt;/</span><br>
+        &nbsp;&nbsp;<span class="file">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── proposal.md</span>&nbsp;&nbsp;<span class="comment"># 为什么做，做什么</span><br>
+        &nbsp;&nbsp;<span class="file">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── design.md</span>&nbsp;&nbsp;&nbsp;<span class="comment"># 技术方案</span><br>
+        &nbsp;&nbsp;<span class="file">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ├── tasks.md</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># 实现任务清单</span><br>
+        &nbsp;&nbsp;<span class="dir">│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; └── specs/</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># 差量规格（此次变更新增/修改的部分）</span><br>
+        &nbsp;&nbsp;<span class="file">└── config.yaml</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment"># 项目配置（可选但推荐）</span>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 核心概念 -->
+    <section id="concepts">
+      <div class="section-eyebrow">03 · 核心概念</div>
+      <h2>关键概念速览</h2>
+
+      <h3>规格（Specs）vs 差量规格（Delta Specs）</h3>
+      <p><strong>主规格</strong>（<code>openspec/specs/</code>）是系统当前行为的真实来源。<strong>差量规格</strong>（每个变更文件夹下的 <code>specs/</code>）描述的是本次变更相对于主规格的增量变化。</p>
+
+      <pre><code># 差量规格示例（specs/auth/spec.md）
+
+## ADDED Requirements         ← 新增需求
+
+### Requirement: 两步验证
+系统必须在登录时要求第二验证因素。
+
+## MODIFIED Requirements      ← 修改需求
+
+### Requirement: 会话超时
+系统应在30分钟无操作后使会话失效。（原来：60分钟）
+
+## REMOVED Requirements       ← 删除需求
+
+### Requirement: 记住我
+（由两步验证功能替代，已废弃）</code></pre>
+
+      <h3>归档时发生了什么？</h3>
+      <ul class="checklist">
+        <li><code>ADDED</code> 的需求会追加到主规格中</li>
+        <li><code>MODIFIED</code> 的需求会替换主规格中的旧版本</li>
+        <li><code>REMOVED</code> 的需求会从主规格中删除</li>
+        <li>变更文件夹整体移动到 <code>openspec/changes/archive/</code> 留存审计历史</li>
+      </ul>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 老项目 ===== -->
+    <section id="legacy">
+      <div class="section-eyebrow">04 · 使用场景 A</div>
+      <h2>老项目接入 OpenSpec</h2>
+
+      <div class="callout amber">
+        <div class="callout-label">适用场景</div>
+        你已有一个运行中的项目，代码库已存在数月甚至数年，想引入 OpenSpec 来规范今后的 AI 辅助开发流程。
+      </div>
+
+      <h3>接入步骤</h3>
+      <ol class="step-list">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>在项目根目录运行初始化</strong>
+            <p>不会破坏任何现有代码。OpenSpec 只创建 <code>openspec/</code> 目录和 AI 工具配置文件。</p>
+            <pre><code>cd /path/to/your-project
+openspec init</code></pre>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>使用 /opsx:explore 建立初始规格基线</strong>
+            <p>让 AI 分析你的代码库，为已有功能生成规格文档，作为未来变更的对比基准。</p>
+
+            <div class="scenario">
+              <div class="scenario-header">💬 在 Claude Code / Cursor 中执行</div>
+              <div class="scenario-body">
+                <div class="chat-line">
+                  <span class="chat-who">你:</span>
+                  <span class="chat-text">/opsx:explore 分析现有认证模块，为其生成规格文档</span>
+                </div>
+                <div class="chat-line">
+                  <span class="chat-who ai">AI:</span>
+                  <span class="chat-text">正在分析代码库...<br>
+                  ✓ 创建 <code>openspec/specs/auth/spec.md</code><br>
+                  ✓ 涵盖：用户登录、会话管理、权限校验<br>
+                  规格文档已就绪，可以开始新功能规划！</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>为下一个功能创建变更提案</strong>
+            <p>从现在开始，每次新功能或重构都走 OpenSpec 流程。</p>
+            <pre><code>/opsx:propose add-oauth-login</code></pre>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>实现并归档</strong>
+            <p>完成开发后归档，将差量规格合并回主规格，逐步补全整个系统的文档。</p>
+            <pre><code>/opsx:apply   ← AI 执行任务清单
+/opsx:archive ← 合并规格，留存历史</code></pre>
+          </div>
+        </li>
+      </ol>
+
+      <h3>老项目接入注意事项</h3>
+      <ul class="warn-list">
+        <li>无需一次性为整个项目补全规格，按模块渐进式建立即可。</li>
+        <li>优先对经常改动的模块（如 API、认证、支付）先建立规格基线。</li>
+        <li>初始化不会删除任何配置文件，但运行 <code>openspec update</code> 后会清理旧版格式的配置（如 <code>CLAUDE.md</code>、<code>.cursorrules</code>），请提前备份。</li>
+        <li>旧式 <code>/openspec:proposal</code> 命令仍可用，但建议迁移到新的 <code>/opsx:*</code> 命令体系。</li>
+      </ul>
+
+      <h3>实战示例：为遗留认证系统添加 OAuth</h3>
+      <div class="scenario">
+        <div class="scenario-header">📂 老项目 · 完整流程演示</div>
+        <div class="scenario-body">
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:propose add-oauth-login</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              已创建 <code>openspec/changes/add-oauth-login/</code><br>
+              ✓ proposal.md — 为什么引入 OAuth，影响范围<br>
+              ✓ specs/auth/ — 新增的 OAuth 需求<br>
+              ✓ design.md — 技术方案（选用 passport.js）<br>
+              ✓ tasks.md — 实现任务清单（共 12 项）<br>
+              准备好实现了！
+            </span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:apply</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              ✓ 1.1 安装 passport、passport-google-oauth20<br>
+              ✓ 1.2 配置 Google OAuth 回调路由<br>
+              ✓ 2.1 创建 OAuthStrategy 类<br>
+              ... 全部 12 个任务完成！
+            </span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:archive</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              ✓ 差量规格已合并到 <code>openspec/specs/auth/spec.md</code><br>
+              ✓ 已归档到 <code>openspec/changes/archive/2026-05-18-add-oauth-login/</code><br>
+              完成！准备好下一个功能。
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ===== 新项目 ===== -->
+    <section id="new">
+      <div class="section-eyebrow">05 · 使用场景 B</div>
+      <h2>新项目从零开始</h2>
+
+      <div class="callout green">
+        <div class="callout-label">适用场景</div>
+        你正在启动一个全新项目，想从一开始就引入 OpenSpec，让整个开发过程规范、可追溯。
+      </div>
+
+      <h3>推荐完整流程</h3>
+      <div class="flow-row">
+        <span class="flow-step">/opsx:new</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">/opsx:ff</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">/opsx:apply</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">/opsx:verify</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">/opsx:archive</span>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">注：<code>/opsx:ff</code>（fast-forward）和 <code>/opsx:verify</code> 需要先启用 expanded 配置文件，见下文。</p>
+
+      <h3>第一步：启用完整工作流（可选但推荐）</h3>
+      <pre><code>openspec config profile    # 交互式选择工作流
+openspec update            # 重新生成 AI 工具配置文件</code></pre>
+
+      <h3>第二步：初始化新项目</h3>
+      <pre><code>mkdir my-new-app && cd my-new-app
+git init
+openspec init</code></pre>
+
+      <h3>第三步：创建第一个功能</h3>
+
+      <div class="scenario">
+        <div class="scenario-header">🚀 新项目 · 构建用户认证功能</div>
+        <div class="scenario-body">
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:new user-authentication</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              已创建变更框架 <code>openspec/changes/user-authentication/</code><br>
+              ✓ proposal.md（待填写）<br>
+              ✓ specs/ 目录（待填写）<br>
+              请描述你的认证需求。
+            </span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">需要支持邮箱注册、登录，以及 JWT token 管理，后续会加 Google OAuth。</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:ff</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              基于你的描述，已补全所有工件：<br>
+              ✓ proposal.md — 认证系统背景与目标<br>
+              ✓ specs/auth/spec.md — 注册、登录、token 刷新需求<br>
+              ✓ design.md — bcrypt 加密 + JWT 双 token 方案<br>
+              ✓ tasks.md — 14 个实现任务<br>
+              可以开始实现了！
+            </span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:apply</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              正在执行任务清单...<br>
+              ✓ 创建用户数据模型<br>
+              ✓ 实现注册/登录接口<br>
+              ✓ JWT 中间件<br>
+              ... 全部完成！
+            </span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who">你:</span>
+            <span class="chat-text">/opsx:verify</span>
+          </div>
+          <div class="chat-line">
+            <span class="chat-who ai">AI:</span>
+            <span class="chat-text">
+              验证实现是否符合规格...<br>
+              ✓ 注册流程：通过<br>
+              ✓ 登录流程：通过<br>
+              ✓ Token 刷新：通过<br>
+              所有规格均已满足，可以归档！
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <h3>快捷路径（核心配置文件默认）</h3>
+      <p>如果你只使用默认的 <code>core</code> 配置文件，可以用一条命令完成规划：</p>
+      <div class="flow-row">
+        <span class="flow-step">/opsx:propose</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">/opsx:apply</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">/opsx:archive</span>
+      </div>
+      <pre><code>/opsx:propose add-dark-mode   ← 一步创建提案+规格+设计+任务
+/opsx:apply                   ← AI 执行实现
+/opsx:archive                 ← 合并并归档</code></pre>
+
+      <h3>新项目建议的规格域划分</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4><span class="tag blue">auth</span></h4>
+          <p>用户认证、鉴权、会话管理、权限控制</p>
+        </div>
+        <div class="card">
+          <h4><span class="tag green">api</span></h4>
+          <p>REST/GraphQL 接口、版本管理、错误处理</p>
+        </div>
+        <div class="card">
+          <h4><span class="tag amber">ui</span></h4>
+          <p>前端交互、主题、响应式、可访问性</p>
+        </div>
+        <div class="card">
+          <h4><span class="tag purple">data</span></h4>
+          <p>数据模型、数据库结构、迁移策略</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- 工作流 -->
+    <section id="workflow-core">
+      <div class="section-eyebrow">06 · 工作流详解</div>
+      <h2>核心工作流（core profile）</h2>
+
+      <table class="cmd-table">
+        <thead>
+          <tr>
+            <th>命令</th>
+            <th>作用</th>
+            <th>何时使用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/opsx:propose &lt;name&gt;</code></td>
+            <td>一步创建完整变更工件（提案 + 规格 + 设计 + 任务）</td>
+            <td>快速规划新功能</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:explore</code></td>
+            <td>分析代码库，生成现有功能的规格文档</td>
+            <td>老项目建立规格基线</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:apply</code></td>
+            <td>AI 执行任务清单中的实现步骤</td>
+            <td>规划完成后开始编码</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:sync</code></td>
+            <td>将实现过程中的规格变更同步更新到规格文档</td>
+            <td>实现中发现规格需要调整</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:archive</code></td>
+            <td>归档变更，将差量规格合并到主规格</td>
+            <td>功能完成后收尾</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="workflow-expanded">
+      <h2>完整工作流（expanded profile）</h2>
+
+      <p>需要先配置：</p>
+      <pre><code>openspec config profile   # 选择 expanded 工作流
+openspec update           # 应用配置</code></pre>
+
+      <table class="cmd-table">
+        <thead>
+          <tr>
+            <th>命令</th>
+            <th>作用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/opsx:new &lt;name&gt;</code></td>
+            <td>创建变更骨架，不立即填充内容</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:ff</code></td>
+            <td>Fast-forward：基于 <code>new</code> 创建的骨架一步补全所有工件</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:continue</code></td>
+            <td>逐个工件增量填充（适合需要人工确认每一步的场景）</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:verify</code></td>
+            <td>验证实现是否符合规格中定义的所有需求</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:bulk-archive</code></td>
+            <td>批量归档多个已完成的变更</td>
+          </tr>
+          <tr>
+            <td><code>/opsx:onboard</code></td>
+            <td>交互式引导教程，用真实代码库完成一次完整变更流程（约 15 分钟）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout purple">
+        <div class="callout-label">新手推荐</div>
+        第一次使用时，强烈建议运行 <code>/opsx:onboard</code>。它会用你的真实代码库引导你完成完整的 11 个阶段，约 15 分钟就能掌握全部核心流程。
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2>CLI 命令速查</h2>
+
+      <table class="cmd-table">
+        <thead>
+          <tr>
+            <th>命令</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>openspec init</code></td>
+            <td>在项目中初始化 OpenSpec</td>
+          </tr>
+          <tr>
+            <td><code>openspec update</code></td>
+            <td>升级后刷新 AI 工具配置文件</td>
+          </tr>
+          <tr>
+            <td><code>openspec list</code></td>
+            <td>列出所有进行中的变更</td>
+          </tr>
+          <tr>
+            <td><code>openspec show &lt;name&gt;</code></td>
+            <td>查看某个变更的详情</td>
+          </tr>
+          <tr>
+            <td><code>openspec validate &lt;name&gt;</code></td>
+            <td>验证规格格式是否正确</td>
+          </tr>
+          <tr>
+            <td><code>openspec view</code></td>
+            <td>打开交互式仪表盘</td>
+          </tr>
+          <tr>
+            <td><code>openspec config profile</code></td>
+            <td>配置工作流配置文件</td>
+          </tr>
+          <tr>
+            <td><code>openspec config list</code></td>
+            <td>查看当前配置（会提示配置漂移）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="divider">
+
+    <section id="tips">
+      <div class="section-eyebrow">07 · 最佳实践</div>
+      <h2>使用技巧与注意事项</h2>
+
+      <h3>上下文卫生（Context Hygiene）</h3>
+      <div class="callout amber">
+        <div class="callout-label">重要</div>
+        开始实现阶段前，建议清空 AI 聊天的上下文窗口，保持干净的对话环境。长上下文会影响 AI 对规格的理解准确度。
+      </div>
+
+      <h3>老项目 vs 新项目对比</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>老项目</th>
+            <th>新项目</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="head-col">初始化方式</td>
+            <td>直接在现有目录 <code>openspec init</code></td>
+            <td>新建目录后 <code>openspec init</code></td>
+          </tr>
+          <tr>
+            <td class="head-col">首个推荐操作</td>
+            <td><code>/opsx:explore</code> 建立基线</td>
+            <td><code>/opsx:propose</code> 或 <code>/opsx:new</code> 开始第一个功能</td>
+          </tr>
+          <tr>
+            <td class="head-col">规格建立策略</td>
+            <td>渐进式，按模块补充</td>
+            <td>自顶而下，功能先行</td>
+          </tr>
+          <tr>
+            <td class="head-col">主要风险</td>
+            <td>旧配置文件冲突</td>
+            <td>规格域划分不清晰</td>
+          </tr>
+          <tr>
+            <td class="head-col">推荐工作流</td>
+            <td>core（默认），稳定后升级 expanded</td>
+            <td>直接启用 expanded，充分利用 verify</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>提交说明建议</h3>
+      <p>如果使用了 AI 编码助手生成代码，提交 PR 时建议注明所使用的工具和模型，例如：</p>
+      <pre><code>feat: add OAuth login
+
+Generated with Claude Code using claude-opus-4-5-20251101
+OpenSpec change: openspec/changes/archive/2026-05-18-add-oauth-login/</code></pre>
+
+      <h3>遥测与隐私</h3>
+      <ul class="checklist">
+        <li>OpenSpec 默认收集匿名使用统计（仅命令名和版本号）。</li>
+        <li>不收集任何参数、路径、内容或个人信息。</li>
+        <li>CI 环境下自动禁用。</li>
+        <li>如需关闭：<code>export OPENSPEC_TELEMETRY=0</code></li>
+      </ul>
+
+      <div class="callout green">
+        <div class="callout-label">扩展资源</div>
+        <ul style="list-style:none;padding:0;">
+          <li>📄 <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/getting-started.md" style="color:var(--accent);">Getting Started 文档</a></li>
+          <li>📄 <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/commands.md" style="color:var(--accent);">Commands 命令参考</a></li>
+          <li>📄 <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/supported-tools.md" style="color:var(--accent);">Supported Tools 支持工具列表</a></li>
+          <li>📄 <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/cli.md" style="color:var(--accent);">CLI Reference 完整 CLI 文档</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>

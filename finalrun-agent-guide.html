@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinalRun Agent 使用文档</title>
+  <style>
+    :root{
+      --sidebar:#0b4db8;
+      --sidebar-2:#0f6bff;
+      --sidebar-3:#1d9bf0;
+      --bg:#eef4ff;
+      --panel:#ffffff;
+      --panel-2:#f7fbff;
+      --text:#10233f;
+      --muted:#5d6f87;
+      --border:#d7e3f6;
+      --code:#081120;
+      --code-border:#173153;
+      --accent:#0f6bff;
+      --success:#0f9d58;
+      --warn:#b7791f;
+      --shadow:0 18px 45px rgba(8,17,32,.08);
+      --radius:18px;
+      --sidebar-width:290px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(15,107,255,.08), transparent 34%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      line-height:1.75;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .layout{display:flex;min-height:100vh}
+    .sidebar{
+      width:var(--sidebar-width);
+      position:sticky;
+      top:0;
+      height:100vh;
+      background:linear-gradient(180deg,var(--sidebar) 0%, #0a3f98 55%, #072b68 100%);
+      color:#fff;
+      padding:24px 18px;
+      overflow:auto;
+      box-shadow:inset -1px 0 0 rgba(255,255,255,.08);
+    }
+    .brand{
+      padding:18px 16px 20px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
+      margin-bottom:18px;
+    }
+    .brand .kicker{font-size:12px;opacity:.82;letter-spacing:.12em;text-transform:uppercase}
+    .brand h1{margin:8px 0 6px;font-size:24px;line-height:1.15}
+    .brand p{margin:0;color:rgba(255,255,255,.82);font-size:13px}
+    .nav-group{margin-top:18px}
+    .nav-group h2{
+      margin:18px 12px 8px;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(255,255,255,.72);
+    }
+    .nav a{
+      display:block;
+      color:#eaf2ff;
+      padding:10px 12px;
+      margin:4px 0;
+      border-radius:12px;
+      border:1px solid transparent;
+      font-size:14px;
+    }
+    .nav a:hover,.nav a.active{
+      background:rgba(255,255,255,.12);
+      border-color:rgba(255,255,255,.14);
+      text-decoration:none;
+    }
+    .nav small{display:block;color:rgba(255,255,255,.68);font-size:12px;margin-top:2px}
+    .main{flex:1;min-width:0}
+    .hero{
+      padding:48px 36px 26px;
+      border-bottom:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.72));
+      backdrop-filter:blur(10px);
+    }
+    .hero-inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1.3fr .9fr;
+      gap:20px;
+      align-items:end;
+    }
+    .hero h2{
+      margin:0 0 12px;
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-.03em;
+    }
+    .hero p{margin:0;color:var(--muted);font-size:16px;max-width:62ch}
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      color:var(--text);
+      font-size:13px;
+      box-shadow:0 8px 20px rgba(16,35,63,.04);
+    }
+    .hero-card{
+      background:linear-gradient(180deg, #0f6bff, #0b4db8);
+      color:#fff;
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card h3{margin:0 0 10px;font-size:18px}
+    .hero-card ul{margin:0;padding-left:18px;color:rgba(255,255,255,.9)}
+    .hero-card li{margin:6px 0}
+    .content{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 36px 64px;
+    }
+    section{
+      background:rgba(255,255,255,.78);
+      border:1px solid rgba(215,227,246,.9);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:26px;
+      margin-bottom:22px;
+    }
+    section h2{
+      margin:0 0 16px;
+      font-size:28px;
+      letter-spacing:-.02em;
+    }
+    section h3{
+      margin:28px 0 12px;
+      font-size:20px;
+    }
+    section h4{
+      margin:22px 0 10px;
+      font-size:16px;
+      color:#173153;
+    }
+    p{margin:0 0 12px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+    }
+    .card strong{display:block;margin-bottom:6px}
+    .note,.tip,.warning,.ok{
+      border-radius:16px;
+      padding:16px 18px;
+      border:1px solid var(--border);
+      background:var(--panel-2);
+      margin:14px 0;
+    }
+    .tip{border-color:#b9d6ff;background:#eef6ff}
+    .warning{border-color:#f1d29b;background:#fff8ea}
+    .ok{border-color:#b9ebd0;background:#eefdf4}
+    .note-title,.tip-title,.warning-title,.ok-title{
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    .kpi{
+      display:grid;
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:12px;
+      margin-top:16px;
+    }
+    .kpi .card{
+      background:linear-gradient(180deg, #fff, #f7fbff);
+    }
+    .kpi .num{font-size:24px;font-weight:800;color:var(--sidebar)}
+    .kpi .label{font-size:13px;color:var(--muted)}
+    pre{
+      margin:14px 0 0;
+      padding:18px;
+      border-radius:18px;
+      background:var(--code);
+      color:#dce7ff;
+      overflow:auto;
+      border:1px solid var(--code-border);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    code{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+      font-size:13px;
+    }
+    pre code{white-space:pre}
+    .table-wrap{overflow:auto;border-radius:16px;border:1px solid var(--border);margin-top:12px}
+    table{width:100%;border-collapse:collapse;background:#fff;min-width:760px}
+    th,td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+    th{background:#f4f8ff;font-size:13px;color:#193252}
+    td{font-size:14px;color:#243a57}
+    tr:last-child td{border-bottom:0}
+    .steps{display:grid;gap:12px;margin-top:12px}
+    .step{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+    }
+    .step .no{
+      flex:0 0 auto;
+      width:34px;height:34px;border-radius:50%;
+      display:grid;place-items:center;
+      background:linear-gradient(180deg,var(--sidebar-2),var(--sidebar));
+      color:#fff;font-weight:800;
+    }
+    .step strong{display:block;margin-bottom:4px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#eaf2ff;
+      color:#173153;
+      border:1px solid #cde0ff;
+      font-size:12px;
+    }
+    .foot{
+      margin-top:22px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    @media (max-width: 980px){
+      .layout{display:block}
+      .sidebar{
+        position:relative;
+        width:auto;
+        height:auto;
+        border-radius:0 0 24px 24px;
+      }
+      .hero-inner,.grid-2,.grid-3,.kpi{grid-template-columns:1fr}
+      .content,.hero{padding-left:18px;padding-right:18px}
+      .hero h2{font-size:34px}
+      section{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="kicker">FinalRun Agent</div>
+        <h1>使用文档</h1>
+        <p>安装、配置、测试编写、执行与排错</p>
+      </div>
+
+      <div class="nav-group">
+        <h2>导航</h2>
+        <nav class="nav">
+          <a href="#overview">概览<small>它是什么，适合什么</small></a>
+          <a href="#install">安装<small>一键安装与验证</small></a>
+          <a href="#workspace">工作区结构<small>.finalrun 目录规范</small></a>
+          <a href="#config">配置<small>API Key 与运行环境</small></a>
+          <a href="#spec">测试规范<small>YAML 怎么写</small></a>
+          <a href="#run">执行测试<small>单测与套件</small></a>
+          <a href="#example">使用例子<small>从 0 到 1 跑通</small></a>
+          <a href="#skills">AI 技能集成<small>自动生成、运行、修复</small></a>
+          <a href="#artifacts">结果产物<small>失败后看什么</small></a>
+          <a href="#troubleshoot">排错指南<small>常见问题</small></a>
+          <a href="#best-practices">最佳实践<small>稳定、高效、可维护</small></a>
+          <a href="#cheatsheet">命令速查<small>常用命令汇总</small></a>
+          <a href="#faq">FAQ<small>费用、模型、平台</small></a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div class="hero-inner">
+          <div>
+            <h2>FinalRun Agent 使用文档</h2>
+            <p>面向 Android 自动化测试的 AI Agent 工具。本文档覆盖安装、环境配置、自然语言 YAML 测试编写、命令行执行、AI 编码工具联动、失败产物分析和常见排错。</p>
+            <div class="meta">
+              <span class="pill">#finalrun-agent</span>
+              <span class="pill">#Android 自动化</span>
+              <span class="pill">#YAML 测试</span>
+              <span class="pill">#AI 编码集成</span>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h3>快速判断</h3>
+            <ul>
+              <li>想用自然语言写测试，FinalRun 适合。</li>
+              <li>想让 AI 帮你生成、运行、修复测试，FinalRun 更合适。</li>
+              <li>想接入 Gemini / OpenAI / Claude，FinalRun 支持。</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section id="overview">
+          <h2>1. 概览</h2>
+          <p>FinalRun Agent 是一个面向 Android 应用的 AI 自动化测试工具。它的核心特点是：你用接近自然语言的 YAML 描述测试目标，FinalRun 负责理解界面、执行步骤，并在失败时生成调试材料。</p>
+          <div class="kpi">
+            <div class="card"><div class="num">YAML</div><div class="label">自然语言式测试规范</div></div>
+            <div class="card"><div class="num">CLI</div><div class="label">命令行执行与套件管理</div></div>
+            <div class="card"><div class="num">MCP</div><div class="label">可接入 AI 编码工具</div></div>
+            <div class="card"><div class="num">Artifacts</div><div class="label">自动生成截图、日志、录屏</div></div>
+          </div>
+          <div class="chips">
+            <span class="chip">支持 Android</span>
+            <span class="chip">支持 Google Gemini</span>
+            <span class="chip">支持 OpenAI</span>
+            <span class="chip">支持 Anthropic Claude</span>
+            <span class="chip">开源</span>
+          </div>
+        </section>
+
+        <section id="install">
+          <h2>2. 安装</h2>
+          <h3>2.1 macOS / Linux</h3>
+          <pre><code># 一键安装
+curl -fsSL https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.sh | bash
+
+# 验证版本
+finalrun --version</code></pre>
+
+          <h3>2.2 Windows</h3>
+          <pre><code># PowerShell
+irm https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.ps1 | iex</code></pre>
+
+          <div class="tip">
+            <div class="tip-title">建议</div>
+            <p>安装后先执行 <code>finalrun --version</code>，确认命令已进入 PATH，再继续配置 API Key。</p>
+          </div>
+        </section>
+
+        <section id="workspace">
+          <h2>3. 工作区结构（官方推荐）</h2>
+          <p>根据官方文档，FinalRun 以 <code>.finalrun/</code> 作为工作区根。建议按下面结构组织：</p>
+          <pre><code>my-app/
+├── .env
+├── .env.dev
+└── .finalrun/
+    ├── config.yaml
+    ├── tests/
+    │   ├── smoke.yaml
+    │   └── auth/login.yaml
+    ├── suites/
+    │   └── auth_smoke.yaml
+    └── env/
+        └── dev.yaml</code></pre>
+          <div class="note">
+            <div class="note-title">执行建议</div>
+            <p>在跑测试前先执行 <code>finalrun check</code>，确认 workspace、环境绑定与套件清单有效。</p>
+          </div>
+        </section>
+
+        <section id="config">
+          <h2>4. 配置运行环境</h2>
+          <p>FinalRun 运行时需要连接一个 AI 提供商。最常见的是在项目根目录创建 <code>.env</code> 文件。</p>
+
+          <h3>3.1 选择提供商</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>提供商</th><th>环境变量</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Google Gemini</td><td><code>GOOGLE_API_KEY</code></td><td>推荐，成本较低</td></tr>
+                <tr><td>OpenAI</td><td><code>OPENAI_API_KEY</code></td><td>适合已有 OpenAI 账单体系</td></tr>
+                <tr><td>Anthropic Claude</td><td><code>ANTHROPIC_API_KEY</code></td><td>适合使用 Claude 系列模型</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3.2 示例 .env</h3>
+          <pre><code># 任选其一
+GOOGLE_API_KEY=your-key-here
+# OPENAI_API_KEY=your-key-here
+# ANTHROPIC_API_KEY=your-key-here</code></pre>
+
+          <h3>3.3 dotenv 加载顺序（官方）</h3>
+          <pre><code># 以 env=dev 为例，FinalRun 解析顺序：
+1) .env.dev
+2) .env
+3) process.env（同名变量优先级最高）</code></pre>
+
+          <h3>3.4 app identity 优先级与 --app</h3>
+          <p>官方优先级：<code>--app</code> 参数 &gt; <code>.finalrun/env/&lt;name&gt;.yaml</code> 中 app 覆盖 &gt; <code>.finalrun/config.yaml</code> 默认 app。</p>
+          <pre><code># Android: 使用 apk 覆盖 app identity
+finalrun test smoke.yaml --platform android --app path/to/your.apk
+
+# iOS: 使用 .app 覆盖 app identity
+finalrun test smoke.yaml --platform ios --app path/to/YourApp.app</code></pre>
+
+          <div class="warning">
+            <div class="warning-title">费用说明</div>
+            <p>FinalRun 本身是开源工具，但每次测试都会调用你配置的 AI API，因此会产生模型调用费用。</p>
+          </div>
+        </section>
+
+        <section id="spec">
+          <h2>5. 编写测试规范</h2>
+          <p>FinalRun 使用 YAML 描述测试。你不需要一开始就写很复杂，先写清楚“应用是什么、要做什么、预期结果是什么”。</p>
+
+          <h3>5.1 最小示例（官方字段）</h3>
+          <pre><code># .finalrun/tests/auth/login.yaml
+name: login_smoke
+description: Verify user can login.
+
+setup:
+  - Clear app data.
+
+steps:
+  - Launch the app.
+  - Enter ${secrets.email} on the login screen.
+  - Enter ${secrets.password} on the password screen.
+  - Tap the login button.
+
+expected_state:
+  - The home screen is visible.
+  - The user's name appears in the header.</code></pre>
+
+          <h3>5.2 字段说明</h3>
+          <div class="grid-2">
+            <div class="card"><strong>name</strong><span>测试名称，尽量能看懂业务意图。</span></div>
+            <div class="card"><strong>description</strong><span>可选，描述测试目的。</span></div>
+            <div class="card"><strong>setup</strong><span>前置步骤，例如启动应用、登录前清理状态。</span></div>
+            <div class="card"><strong>steps</strong><span>核心操作步骤，按用户真实操作顺序写。</span></div>
+            <div class="card"><strong>expected_state</strong><span>最终断言，描述应该看到什么。</span></div>
+            <div class="card"><strong>占位符</strong><span><code>${secrets.*}</code>（敏感）与 <code>${variables.*}</code>（非敏感）。</span></div>
+          </div>
+        </section>
+
+        <section id="run">
+          <h2>6. 执行测试</h2>
+          <h3>6.1 先做健康检查</h3>
+          <pre><code># 校验 workspace 与清单
+finalrun check
+
+# 检查本机执行环境
+finalrun doctor
+finalrun doctor --platform android
+finalrun doctor --platform ios</code></pre>
+
+          <h3>6.2 运行单个测试</h3>
+          <pre><code>finalrun test auth/login.yaml \
+  --platform android \
+  --model google/gemini-3-flash-preview</code></pre>
+
+          <h3>6.3 运行测试套件</h3>
+          <pre><code>finalrun suite auth_smoke.yaml \
+  --platform android \
+  --model google/gemini-3-flash-preview</code></pre>
+
+          <h3>6.4 常用参数</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>参数</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td><code>--platform android|ios</code></td><td>目标平台</td></tr>
+                <tr><td><code>--model provider/model</code></td><td>运行模型（优先于 config 默认）</td></tr>
+                <tr><td><code>--env &lt;name&gt;</code></td><td>环境名，映射 <code>.finalrun/env/&lt;name&gt;.yaml</code></td></tr>
+                <tr><td><code>--app &lt;path&gt;</code></td><td>覆盖 app identity（apk 或 .app）</td></tr>
+                <tr><td><code>--api-key &lt;key&gt;</code></td><td>仅单 provider 场景推荐</td></tr>
+                <tr><td><code>--max-iterations &lt;n&gt;</code></td><td>限制每步迭代次数</td></tr>
+                <tr><td><code>--debug</code></td><td>打开调试日志</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>6.5 失败时会生成什么</h3>
+          <pre><code>tests/login/
+├── result.json
+├── actions/
+├── screenshots/
+├── device.log
+└── video.mp4</code></pre>
+
+          <div class="ok">
+            <div class="ok-title">实用建议</div>
+            <p>先跑单个关键流程，再扩展到 suite。这样更容易定位是测试写法问题，还是应用真的有 bug。</p>
+          </div>
+        </section>
+
+        <section id="example">
+          <h2>7. 完整使用例子（Android 登录冒烟）</h2>
+          <p>下面是一条可直接照着跑的最小链路：创建环境、写测试、预检、执行、看报告。</p>
+          <pre><code># 1) 进入项目根目录（包含 .finalrun）
+cd my-app
+
+# 2) 写入 API Key（示例：Gemini）
+echo "GOOGLE_API_KEY=your-key-here" > .env
+
+# 3) 准备测试文件：.finalrun/tests/auth/login.yaml
+cat > .finalrun/tests/auth/login.yaml <<'YAML'
+name: login_smoke
+description: Verify user can login.
+steps:
+  - Launch the app.
+  - Enter ${secrets.email} on the login screen.
+  - Enter ${secrets.password} on the password screen.
+  - Tap the login button.
+expected_state:
+  - The home screen is visible.
+YAML
+
+# 4) 准备环境绑定：.finalrun/env/dev.yaml
+cat > .finalrun/env/dev.yaml <<'YAML'
+secrets:
+  email: ${TEST_USER_EMAIL}
+  password: ${TEST_USER_PASSWORD}
+YAML
+
+# 5) 在 .env.dev 放测试账号
+cat > .env.dev <<'ENV'
+TEST_USER_EMAIL=testuser@example.com
+TEST_USER_PASSWORD=TestPass123!
+ENV
+
+# 6) 预检 + 体检
+finalrun check --env dev --platform android
+finalrun doctor --platform android
+
+# 7) 执行
+finalrun test auth/login.yaml --env dev --platform android --model google/gemini-3-flash-preview
+
+# 8) 查看报告
+finalrun runs
+finalrun start-server</code></pre>
+        </section>
+
+        <section id="skills">
+          <h2>8. AI 编码工具集成</h2>
+          <p>FinalRun 提供三个常见技能，可以联动 Cursor、Claude Code 等工具，形成“生成测试 → 运行测试 → 诊断修复”的闭环。</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>技能</th><th>用途</th><th>说明</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/finalrun-generate-test</code></td><td>生成测试</td><td>读取源码并生成测试规范</td></tr>
+                <tr><td><code>/finalrun-use-cli</code></td><td>运行测试</td><td>执行已生成的测试规范</td></tr>
+                <tr><td><code>/finalrun-test-and-fix</code></td><td>诊断修复</td><td>自动循环处理失败测试</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tip">
+            <div class="tip-title">自动触发</div>
+            <p>官方提供 <code>docs/autotrigger-finalrun.md</code>。把其内容加入 <code>AGENTS.md</code> 后，可让代理在功能开发后自动触发 FinalRun 生成并执行测试。</p>
+          </div>
+        </section>
+
+        <section id="artifacts">
+          <h2>9. 结果产物怎么读</h2>
+          <div class="grid-3">
+            <div class="card"><strong>result.json</strong><span>最终结果、步骤状态、失败原因的结构化数据。</span></div>
+            <div class="card"><strong>screenshots/</strong><span>每一步执行时的截图，用来判断 UI 状态是否正确。</span></div>
+            <div class="card"><strong>device.log</strong><span>设备日志，适合排查崩溃、启动失败、系统级异常。</span></div>
+            <div class="card"><strong>actions/</strong><span>AI 做过什么操作，按步骤回放定位错误。</span></div>
+            <div class="card"><strong>video.mp4</strong><span>回放整段执行过程，适合看卡住点。</span></div>
+            <div class="card"><strong>综合判断</strong><span>先看截图，再看动作，再看日志，最后看视频。</span></div>
+          </div>
+
+          <h3>8.1 报告命令</h3>
+          <pre><code>finalrun runs
+finalrun start-server
+finalrun server-status
+finalrun stop-server</code></pre>
+        </section>
+
+        <section id="troubleshoot">
+          <h2>10. 排错指南</h2>
+          <h3>9.1 命令找不到</h3>
+          <p>先确认安装脚本执行成功，再确认当前 shell 的 PATH 已更新。</p>
+
+          <h3>9.2 API Key 无效</h3>
+          <p>确认 <code>.env</code> 文件在项目根目录，变量名拼写正确，且账号有可用额度。</p>
+
+          <h3>9.3 官方常见错误</h3>
+          <div class="grid-2">
+            <div class="card"><strong>No .finalrun workspace found</strong><span>请在包含 <code>.finalrun/</code> 的仓库目录中执行命令。</span></div>
+            <div class="card"><strong>--api-key only valid for single provider</strong><span>多 provider features 配置下改用环境变量。</span></div>
+            <div class="card"><strong>Reasoning minimal only for OpenAI</strong><span>Google/Anthropic 请改用 <code>low/medium/high</code>。</span></div>
+            <div class="card"><strong>scrcpy/adb not found</strong><span>安装依赖并重新执行 <code>finalrun doctor</code>。</span></div>
+            <div class="card"><strong>Unresolved ${secrets.*}</strong><span>检查 env 绑定与 .env 变量是否完整。</span></div>
+            <div class="card"><strong>App path invalid</strong><span><code>--app</code> 必须是存在的 <code>.apk</code> 或 <code>.app</code>。</span></div>
+          </div>
+
+          <h3>9.4 测试一直失败</h3>
+          <p>通常是这三类问题：YAML 步骤不够具体、UI 文案和你写的不一致、应用本身状态不稳定。</p>
+
+          <h3>9.5 推荐排查顺序</h3>
+          <div class="steps">
+            <div class="step"><div class="no">1</div><div><strong>确认环境</strong><span>版本、API Key、设备连接先过一遍。</span></div></div>
+            <div class="step"><div class="no">2</div><div><strong>缩小测试范围</strong><span>先单测，不要一开始就跑大套件。</span></div></div>
+            <div class="step"><div class="no">3</div><div><strong>看产物</strong><span>截图和日志比主观猜测更可靠。</span></div></div>
+            <div class="step"><div class="no">4</div><div><strong>修正规范</strong><span>如果是测试写法问题，直接改 YAML。</span></div></div>
+          </div>
+        </section>
+
+        <section id="best-practices">
+          <h2>11. 最佳实践</h2>
+          <div class="grid-2">
+            <div class="card"><strong>写业务目标，不写 UI 猜测</strong><span>尽量描述用户意图，避免过度绑定某个控件样式。</span></div>
+            <div class="card"><strong>单步要短</strong><span>每一步只做一件事，失败后更容易定位。</span></div>
+            <div class="card"><strong>先稳定，再扩展</strong><span>优先覆盖关键路径，不要一开始就铺太多边角场景。</span></div>
+            <div class="card"><strong>把失败产物纳入流程</strong><span>让截图、日志、录屏成为调试默认入口。</span></div>
+          </div>
+        </section>
+
+        <section id="cheatsheet">
+          <h2>12. 命令速查</h2>
+          <pre><code># 安装
+curl -fsSL https://raw.githubusercontent.com/final-run/finalrun-agent/main/scripts/install.sh | bash
+
+# 查看版本
+finalrun --version
+
+# 预检
+finalrun check
+finalrun doctor --platform android
+
+# 跑套件
+finalrun suite auth_smoke.yaml --platform android --model google/gemini-3-flash-preview
+
+# 报告
+finalrun runs
+finalrun start-server</code></pre>
+        </section>
+
+        <section id="faq">
+          <h2>13. FAQ</h2>
+          <div class="grid-2">
+            <div class="card"><strong>Q: FinalRun 免费吗？</strong><span>A: 工具本身开源，但运行时要付 AI API 费用。</span></div>
+            <div class="card"><strong>Q: 推荐哪个模型？</strong><span>A: 官方示例常见为 <code>google/gemini-3-flash-preview</code>，也支持 OpenAI/Anthropic。</span></div>
+            <div class="card"><strong>Q: 支持哪些平台？</strong><span>A: Android 与 iOS；iOS 本地运行需 macOS，Windows 上 iOS 建议 cloud 方案。</span></div>
+            <div class="card"><strong>Q: 适合谁？</strong><span>A: 适合要做 Android 自动化、想要 AI 辅助测试的人。</span></div>
+          </div>
+          <p class="foot">官方来源：final-run/finalrun-agent README 与 docs（cli-reference、configuration、environment、yaml-tests、troubleshooting、autotrigger-finalrun）。</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

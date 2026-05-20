@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Superpowers 详细使用文档</title>
+  <style>
+    :root{
+      --side:#0a4fbf;
+      --side2:#0d63e0;
+      --bg:#eef4ff;
+      --card:#ffffff;
+      --text:#13243b;
+      --muted:#5d6f87;
+      --line:#d7e3f6;
+      --code:#091321;
+      --radius:16px;
+      --menu:280px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,#f8fbff 0,var(--bg) 100%);
+      line-height:1.7;
+    }
+    .wrap{display:flex;min-height:100vh}
+    .side{
+      width:var(--menu);position:sticky;top:0;height:100vh;overflow:auto;
+      background:linear-gradient(180deg,var(--side2),var(--side));
+      color:#fff;padding:20px 14px;
+    }
+    .brand{padding:14px;border:1px solid rgba(255,255,255,.2);border-radius:14px}
+    .brand h1{margin:6px 0 0;font-size:22px}
+    .brand p{margin:6px 0 0;font-size:12px;opacity:.88}
+    .nav{margin-top:14px}
+    .nav a{
+      display:block;color:#eaf2ff;text-decoration:none;padding:9px 10px;margin:4px 0;border-radius:10px;font-size:14px
+    }
+    .nav a:hover{background:rgba(255,255,255,.14)}
+    .main{flex:1}
+    .hero{padding:34px 30px 18px;border-bottom:1px solid var(--line)}
+    .hero h2{margin:0 0 8px;font-size:36px}
+    .hero p{margin:0;color:var(--muted);max-width:900px}
+    .content{padding:20px 30px 50px;max-width:1100px}
+    section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px}
+    h3{margin:0 0 12px;font-size:24px}
+    h4{margin:18px 0 8px;font-size:18px}
+    p{margin:0 0 10px}
+    ul{margin:8px 0 12px;padding-left:20px}
+    li{margin:4px 0}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:14px}
+    th{background:#f4f8ff}
+    tr:last-child td{border-bottom:0}
+    pre{background:var(--code);color:#dce7ff;padding:14px;border-radius:12px;overflow:auto}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdff}
+    .tip{border:1px solid #cde0ff;background:#eef5ff;border-radius:12px;padding:12px}
+    @media (max-width:960px){.wrap{display:block}.side{position:relative;width:auto;height:auto}.grid{grid-template-columns:1fr}.hero,.content{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div class="brand">
+      <div>obra/superpowers</div>
+      <h1>使用文档</h1>
+      <p>版本参考：v5.1.0（2026-04-30）</p>
+    </div>
+    <nav class="nav">
+      <a href="#intro">1. 是什么</a>
+      <a href="#install">2. 安装</a>
+      <a href="#workflow">3. 标准工作流</a>
+      <a href="#skills">4. 技能总览</a>
+      <a href="#use">5. 如何正确使用</a>
+      <a href="#examples">6. 实战示例</a>
+      <a href="#commands">7. 常用指令</a>
+      <a href="#mistakes">8. 常见误区</a>
+      <a href="#update">9. 升级维护</a>
+      <a href="#team-sop">10. 团队落地 SOP</a>
+      <a href="#refs">11. 官方来源</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <h2>Superpowers 非常详细使用文档</h2>
+      <p>这是一套给编码代理（Claude/Codex/Cursor/Gemini/OpenCode/Copilot CLI 等）用的方法论 + 技能库。核心目标是：先设计、再计划、再执行，强制 TDD 和系统化调试，减少“直接写代码后返工”。</p>
+    </header>
+
+    <div class="content">
+      <section id="intro">
+        <h3>1. Superpowers 是什么</h3>
+        <p>Superpowers 不是单一命令，而是一组会在会话中被调用的技能（skills）和流程约束。它把代理开发过程固定为可复用工程流程。</p>
+        <div class="grid">
+          <div class="card"><strong>定位</strong><br/>Agentic software development methodology</div>
+          <div class="card"><strong>核心思想</strong><br/>流程优先于即兴；证据优先于口头完成</div>
+          <div class="card"><strong>主要覆盖</strong><br/>brainstorming、plan、TDD、debug、review、finish branch</div>
+          <div class="card"><strong>插件信息</strong><br/>`superpowers` / version `5.1.0` / MIT</div>
+        </div>
+      </section>
+
+      <section id="install">
+        <h3>2. 安装（按平台）</h3>
+        <h4>2.1 Codex CLI</h4>
+        <pre><code>/plugins
+# 搜索 superpowers 并点击 Install Plugin</code></pre>
+        <h4>2.2 Codex App</h4>
+        <ul>
+          <li>侧边栏进入 Plugins</li>
+          <li>在 Coding 分类找到 Superpowers</li>
+          <li>点击 `+` 安装</li>
+        </ul>
+        <h4>2.3 Claude Code</h4>
+        <pre><code>/plugin install superpowers@claude-plugins-official
+# 或：
+/plugin marketplace add obra/superpowers-marketplace
+/plugin install superpowers@superpowers-marketplace</code></pre>
+        <h4>2.4 其他平台</h4>
+        <table>
+          <thead><tr><th>平台</th><th>命令</th></tr></thead>
+          <tbody>
+            <tr><td>Cursor</td><td><code>/add-plugin superpowers</code></td></tr>
+            <tr><td>Gemini CLI</td><td><code>gemini extensions install https://github.com/obra/superpowers</code></td></tr>
+            <tr><td>Factory Droid</td><td><code>droid plugin marketplace add https://github.com/obra/superpowers</code><br/><code>droid plugin install superpowers@superpowers</code></td></tr>
+            <tr><td>GitHub Copilot CLI</td><td><code>copilot plugin marketplace add obra/superpowers-marketplace</code><br/><code>copilot plugin install superpowers@superpowers-marketplace</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="workflow">
+        <h3>3. 标准工作流（官方推荐）</h3>
+        <ol>
+          <li><strong>brainstorming</strong>：先澄清目标和约束，形成设计并获批。</li>
+          <li><strong>using-git-worktrees</strong>：隔离工作目录（优先 harness 原生能力）。</li>
+          <li><strong>writing-plans</strong>：把需求拆成可执行微任务（2-5 分钟粒度）。</li>
+          <li><strong>subagent-driven-development / executing-plans</strong>：按计划执行。</li>
+          <li><strong>test-driven-development</strong>：RED → GREEN → REFACTOR。</li>
+          <li><strong>requesting-code-review</strong>：阶段性审查，阻断严重问题。</li>
+          <li><strong>finishing-a-development-branch</strong>：合并/PR/保留/丢弃决策。</li>
+        </ol>
+        <div class="tip">重点：Superpowers 在 v5.1.0 已移除老旧斜杠命令（如 `/brainstorm`），应直接调用对应 skill。</div>
+      </section>
+
+      <section id="skills">
+        <h3>4. 技能总览（仓库 skills）</h3>
+        <table>
+          <thead><tr><th>技能</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>using-superpowers</code></td><td>会话启动基线：先查技能再行动</td></tr>
+            <tr><td><code>brainstorming</code></td><td>任何创造性实现前先做设计</td></tr>
+            <tr><td><code>writing-plans</code></td><td>把设计转为可执行任务清单</td></tr>
+            <tr><td><code>executing-plans</code></td><td>按计划分批执行</td></tr>
+            <tr><td><code>subagent-driven-development</code></td><td>子代理驱动的实现与复审</td></tr>
+            <tr><td><code>test-driven-development</code></td><td>TDD 纪律</td></tr>
+            <tr><td><code>systematic-debugging</code></td><td>系统化排障</td></tr>
+            <tr><td><code>requesting-code-review</code></td><td>请求并执行审查</td></tr>
+            <tr><td><code>receiving-code-review</code></td><td>处理审查意见</td></tr>
+            <tr><td><code>using-git-worktrees</code></td><td>隔离分支开发</td></tr>
+            <tr><td><code>finishing-a-development-branch</code></td><td>收尾与集成决策</td></tr>
+            <tr><td><code>verification-before-completion</code></td><td>完成前验证</td></tr>
+            <tr><td><code>dispatching-parallel-agents</code></td><td>并行任务拆分</td></tr>
+            <tr><td><code>writing-skills</code></td><td>编写/维护新技能</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="use">
+        <h3>5. 如何正确使用（最关键）</h3>
+        <h4>5.1 启动原则</h4>
+        <ul>
+          <li>如果“有 1% 可能适用某技能”，就先调用技能。</li>
+          <li>用户要求优先级最高；技能次之；默认系统行为最低。</li>
+          <li>不要凭记忆执行旧版技能，先读取当前版本。</li>
+        </ul>
+        <h4>5.2 实际调用方式（示例）</h4>
+        <pre><code># 用户说：给项目加一个登录功能
+1) 调用 superpowers:brainstorming（先设计）
+2) 设计获批后调用 superpowers:writing-plans
+3) 执行时调用 superpowers:subagent-driven-development 或 superpowers:executing-plans
+4) 过程中执行 superpowers:test-driven-development
+5) 阶段结束执行 superpowers:requesting-code-review
+6) 最后执行 superpowers:finishing-a-development-branch</code></pre>
+        <h4>5.3 文档产物约定</h4>
+        <p>在 brainstorming 中，设计文档应写到：</p>
+        <pre><code>docs/superpowers/specs/YYYY-MM-DD-topic-design.md</code></pre>
+      </section>
+
+      <section id="examples">
+        <h3>6. 实战示例（从需求到交付）</h3>
+        <h4>示例 A：新增“重置密码”功能</h4>
+        <pre><code>用户: “给这个项目加重置密码流程”
+
+代理正确流程:
+- superpowers:brainstorming
+  - 问题1: 邮件重置还是短信重置？
+  - 问题2: 是否需要限流和防刷？
+  - 产出设计并让用户批准
+- superpowers:writing-plans
+  - 输出任务：后端接口、邮件模板、前端页面、测试
+- superpowers:test-driven-development
+  - 先写失败测试，再实现，再通过
+- superpowers:requesting-code-review
+  - 评审安全性（token过期、枚举攻击）
+- superpowers:finishing-a-development-branch
+  - 给出 merge/PR 选项</code></pre>
+
+        <h4>示例 B：线上 bug 修复</h4>
+        <pre><code>用户: “支付回调偶发失败，修一下”
+
+推荐技能序列:
+1) superpowers:systematic-debugging
+2) superpowers:test-driven-development（先补复现测试）
+3) superpowers:verification-before-completion
+4) superpowers:requesting-code-review</code></pre>
+      </section>
+
+      <section id="commands">
+        <h3>7. 常用指令/入口汇总</h3>
+        <table>
+          <thead><tr><th>目标</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>Codex CLI 安装</td><td><code>/plugins</code> → 搜索 `superpowers` → 安装</td></tr>
+            <tr><td>Cursor 安装</td><td><code>/add-plugin superpowers</code></td></tr>
+            <tr><td>Gemini 安装</td><td><code>gemini extensions install https://github.com/obra/superpowers</code></td></tr>
+            <tr><td>调用 brainstorming</td><td>在会话中显式请求 `superpowers:brainstorming`</td></tr>
+            <tr><td>查看版本</td><td>仓库 `.codex-plugin/plugin.json`（当前 5.1.0）</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="mistakes">
+        <h3>8. 常见误区与规避</h3>
+        <ul>
+          <li><strong>误区：</strong>“需求很小，直接写代码。”<br/><strong>规避：</strong>仍先 `brainstorming`，可以短但不能跳。</li>
+          <li><strong>误区：</strong>把用户指令和技能冲突时硬套技能。<br/><strong>规避：</strong>用户明确指令优先。</li>
+          <li><strong>误区：</strong>用已废弃 slash 命令。<br/><strong>规避：</strong>v5.1.0 后直接调用对应 skill。</li>
+          <li><strong>误区：</strong>完成后只口头说“好了”。<br/><strong>规避：</strong>执行 `verification-before-completion`，给出可验证证据。</li>
+        </ul>
+      </section>
+
+      <section id="update">
+        <h3>9. 升级与维护建议</h3>
+        <ul>
+          <li>定期查看 `RELEASE-NOTES.md`，关注破坏性变更（例如命令移除、worktree 流程调整）。</li>
+          <li>多平台团队统一使用同一版本，避免同一流程在不同代理表现不一致。</li>
+          <li>若你在 Codex/Cursor/Claude 混用，建议在团队内写一份“平台映射约定”。</li>
+        </ul>
+      </section>
+
+      <section id="team-sop">
+        <h3>10. 团队落地 SOP</h3>
+        <h4>10.1 角色分工</h4>
+        <table>
+          <thead><tr><th>角色</th><th>职责</th><th>交付物</th></tr></thead>
+          <tbody>
+            <tr><td>需求 Owner（人）</td><td>明确业务目标、边界、验收标准</td><td>确认版设计结论</td></tr>
+            <tr><td>实现 Agent</td><td>按 Superpowers 流程执行实现与测试</td><td>代码 + 测试 + 运行证据</td></tr>
+            <tr><td>Review Agent / Reviewer</td><td>做安全、正确性、回归风险审查</td><td>审查结论（阻断项/建议项）</td></tr>
+            <tr><td>发布 Owner（人）</td><td>决定合并、上线窗口、回滚策略</td><td>发布记录与回滚指令</td></tr>
+          </tbody>
+        </table>
+
+        <h4>10.2 分支与 Worktree 规范</h4>
+        <ul>
+          <li>分支命名：<code>feat/&lt;topic&gt;</code>、<code>fix/&lt;topic&gt;</code>、<code>chore/&lt;topic&gt;</code>。</li>
+          <li>建议每个需求对应一个隔离 worktree，避免并行任务互相污染。</li>
+          <li>禁止在未隔离目录直接做多需求叠加开发。</li>
+        </ul>
+        <pre><code># 示例（由技能或工具执行）
+main workspace: /repo
+feature workspace: /repo/.worktrees/feat-reset-password</code></pre>
+
+        <h4>10.3 PR Gate（必须通过）</h4>
+        <ol>
+          <li>已完成 <code>brainstorming</code>，并有设计确认。</li>
+          <li>已完成 <code>writing-plans</code>，任务可执行且可验证。</li>
+          <li>实现过程符合 <code>test-driven-development</code>（至少关键路径 test-first）。</li>
+          <li>已执行 <code>requesting-code-review</code>，无未处理阻断问题。</li>
+          <li>完成前执行 <code>verification-before-completion</code>，输出证据。</li>
+        </ol>
+
+        <h4>10.4 CI 对接建议</h4>
+        <ul>
+          <li>PR 必跑：<code>lint</code>、<code>unit test</code>、<code>integration test</code>（按项目实际）。</li>
+          <li>把“设计文档路径 + 测试结果摘要 + 风险说明”写进 PR 模板必填项。</li>
+          <li>对高风险模块增加“review required”分支保护规则。</li>
+        </ul>
+        <pre><code>PR Checklist (示例)
+- [ ] 设计已确认（链接）
+- [ ] 计划已确认（链接）
+- [ ] 测试通过（命令与结果）
+- [ ] 审查完成（阻断项=0）
+- [ ] 回滚方案已准备</code></pre>
+
+        <h4>10.5 失败回滚与复盘模板</h4>
+        <pre><code>回滚触发条件：
+1) 关键错误率超阈值
+2) 核心流程不可用
+3) 数据一致性风险
+
+复盘模板：
+- 现象：
+- 触发时间：
+- 直接原因：
+- 深层原因（流程/测试/评审）：
+- 已采取修复：
+- 预防措施（要落到 skill/CI/规范）：
+</code></pre>
+      </section>
+
+      <section id="refs">
+        <h3>11. 官方来源</h3>
+        <ul>
+          <li><a href="https://github.com/obra/superpowers" target="_blank">https://github.com/obra/superpowers</a></li>
+          <li><a href="https://raw.githubusercontent.com/obra/superpowers/main/README.md" target="_blank">README.md</a></li>
+          <li><a href="https://raw.githubusercontent.com/obra/superpowers/main/RELEASE-NOTES.md" target="_blank">RELEASE-NOTES.md</a></li>
+          <li><a href="https://raw.githubusercontent.com/obra/superpowers/main/.codex-plugin/plugin.json" target="_blank">.codex-plugin/plugin.json</a></li>
+          <li><a href="https://raw.githubusercontent.com/obra/superpowers/main/skills/using-superpowers/SKILL.md" target="_blank">using-superpowers/SKILL.md</a></li>
+          <li><a href="https://raw.githubusercontent.com/obra/superpowers/main/skills/brainstorming/SKILL.md" target="_blank">brainstorming/SKILL.md</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
