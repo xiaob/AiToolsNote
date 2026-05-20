@@ -1440,9 +1440,10 @@ TestData testData = TestDataFactory.findTestData(<span class="str">'Data Files/L
         <!-- ==================== Test.ai ==================== -->
         <section id="ch7-tools">
             <h2>7、其他 AI 测试工具（简介）</h2>
-            <p>本章汇总其他常见 AI 测试平台，保留核心特点与关键示例，便于快速横向评估。</p>
+            <p>本章按功能类型分为4个子类别，便于快速横向评估。</p>
 
-            <h3>7.1 Test.ai</h3>
+            <h3>7.1 👁️ 视觉/UI 识别型</h3>
+            <h3>7.1.1 Test.ai</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">AI</div>
@@ -1481,72 +1482,50 @@ submit_button.click()
 
 <span class="kw">assert</span> classifier.is_visible(<span class="str">"navigation_menu"</span>)
 driver.quit()</code><span class="lang-label">Python</span></pre>
-        </section>
-
-        <!-- ==================== Testim ==================== -->
-        <section id="ch7-testim">
-            <h3>7.2 Testim</h3>
+            <h3>7.1.2 Kobiton</h3>
             <div class="tool-card">
                 <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">T</div>
+                    <div class="card-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);">KB</div>
                     <div>
-                        <div class="card-title">Testim</div>
-                        <div class="card-subtitle">Smart Locators · AI 端到端测试</div>
+                        <div class="card-title">Kobiton</div>
+                        <div class="card-subtitle">AI 真机测试 · Scriptless</div>
                     </div>
                 </div>
-                <p class="card-desc">Testim 的 Smart Locators 技术使用机器学习为每个元素维护多个定位策略，根据可靠性动态选择最优策略。</p>
+                <p class="card-desc">AI 驱动的真机测试平台，Scriptless 测试功能可在真机上自动执行探索性测试。录制一次，AI 在多设备上自动适配重放。</p>
             </div>
+            <pre><code><span class="cm"># kobiton_test.py</span>
+<span class="kw">from</span> appium <span class="kw">import</span> webdriver
 
-            <pre><code><span class="cm"># 安装 CLI</span>
-npm install -g @testim/testim-cli
+kobiton_caps = {
+    <span class="str">'sessionName'</span>: <span class="str">'Android AI Test'</span>,
+    <span class="str">'deviceGroup'</span>: <span class="str">'KOBITON'</span>,
+    <span class="str">'deviceName'</span>: <span class="str">'Pixel 6'</span>,
+    <span class="str">'platformName'</span>: <span class="str">'Android'</span>,
+    <span class="str">'platformVersion'</span>: <span class="str">'13'</span>,
+    <span class="str">'app'</span>: <span class="str">'kobiton-store:v1234'</span>,
+    <span class="str">'captureScreenshots'</span>: <span class="kw">True</span>
+}
 
-<span class="cm"># 运行所有测试</span>
-testim --token YOUR_TOKEN --project YOUR_PROJECT_ID
+driver = webdriver.Remote(
+    <span class="str">'https://USER:KEY@api.kobiton.com/wd/hub'</span>,
+    kobiton_caps
+)
 
-<span class="cm"># 运行特定套件，4 并行</span>
-testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
-  --suite <span class="str">"Login Tests"</span> --parallel <span class="num">4</span>
+driver.implicitly_wait(<span class="num">30</span>)
+driver.find_element_by_accessibility_id(<span class="str">'login_button'</span>).click()
+driver.find_element_by_accessibility_id(<span class="str">'username'</span>).send_keys(<span class="str">'testuser@example.com'</span>)
+driver.find_element_by_accessibility_id(<span class="str">'password'</span>).send_keys(<span class="str">'TestPass123!'</span>)
+driver.find_element_by_accessibility_id(<span class="str">'submit'</span>).click()
 
-<span class="cm"># 按标签过滤</span>
-testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
-  --label <span class="str">"smoke"</span> --label <span class="str">"android"</span></code><span class="lang-label">bash</span></pre>
-        </section>
-
-        <!-- ==================== Mabl ==================== -->
-        <section id="ch7-mabl">
-            <h3>7.3 Mabl</h3>
-            <div class="tool-card">
-                <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">m</div>
-                    <div>
-                        <div class="card-title">Mabl</div>
-                        <div class="card-subtitle">Auto-Healing · 低代码测试平台</div>
-                    </div>
-                </div>
-                <p class="card-desc">Mabl 是 AI 驱动的低代码测试平台，Auto-Healing 功能可在 UI 变化后自动修复测试。同时提供视觉变化检测和性能监控。</p>
-            </div>
-
-            <pre><code><span class="cm"># 安装 CLI</span>
-npm install -g @mablhq/mabl-cli
-mabl auth login
-
-<span class="cm"># 运行测试计划</span>
-mabl deployments create \
-  --environment-id ENV_ID \
-  --application-id APP_ID
-
-<span class="cm"># 运行特定标签测试</span>
-mabl deployments create \
-  --environment-id ENV_ID \
-  --labels <span class="str">"android,smoke"</span>
-
-<span class="cm"># 等待结果</span>
-mabl deployments await DEPLOYMENT_ID</code><span class="lang-label">bash</span></pre>
+welcome = driver.find_element_by_accessibility_id(<span class="str">'welcome_text'</span>)
+<span class="kw">assert</span> <span class="str">'欢迎'</span> <span class="kw">in</span> welcome.text
+driver.quit()</code><span class="lang-label">Python</span></pre>
         </section>
 
         <!-- ==================== Functionize ==================== -->
         <section id="ch7-functionize">
-            <h3>7.4 Functionize</h3>
+            <h3>7.2 💬 自然语言驱动型</h3>
+            <h3>7.2.1 Functionize</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #dc2626, #f97316);">F</div>
@@ -1590,9 +1569,120 @@ response = requests.post(
 execution_id = response.json()[<span class="str">"execution_id"</span>]</code><span class="lang-label">Python</span></pre>
         </section>
 
+        <section id="ch7-virtuoso">
+            <h3>7.2.2 Virtuoso</h3>
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">V</div>
+                    <div>
+                        <div class="card-title">Virtuoso</div>
+                        <div class="card-subtitle">NLP 驱动 · 自然语言测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">NLP 驱动的测试平台，用接近自然语言的方式编写测试。AI 理解测试意图，自动处理底层实现细节。</p>
+            </div>
+            <pre><code>Goal: Verify user login flow
+
+Steps:
+1. Navigate to the app
+2. Click "Login"
+3. Enter "testuser@example.com" into the email field
+4. Enter "TestPass123!" into the password field
+5. Click "Submit"
+6. Check that "Welcome back" is displayed
+7. Check that the user avatar is visible</code><span class="lang-label">NLP</span></pre>
+        </section>
+
+        <!-- ==================== Testim ==================== -->
+        <section id="ch7-testim">
+            <h3>7.3 🔧 低代码/自修复型</h3>
+            <h3>7.3.1 Testim</h3>
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">T</div>
+                    <div>
+                        <div class="card-title">Testim</div>
+                        <div class="card-subtitle">Smart Locators · AI 端到端测试</div>
+                    </div>
+                </div>
+                <p class="card-desc">Testim 的 Smart Locators 技术使用机器学习为每个元素维护多个定位策略，根据可靠性动态选择最优策略。</p>
+            </div>
+
+            <pre><code><span class="cm"># 安装 CLI</span>
+npm install -g @testim/testim-cli
+
+<span class="cm"># 运行所有测试</span>
+testim --token YOUR_TOKEN --project YOUR_PROJECT_ID
+
+<span class="cm"># 运行特定套件，4 并行</span>
+testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
+  --suite <span class="str">"Login Tests"</span> --parallel <span class="num">4</span>
+
+<span class="cm"># 按标签过滤</span>
+testim --token YOUR_TOKEN --project YOUR_PROJECT_ID \
+  --label <span class="str">"smoke"</span> --label <span class="str">"android"</span></code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <!-- ==================== Mabl ==================== -->
+        <section id="ch7-mabl">
+            <h3>7.3.2 Mabl</h3>
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #7c3aed, #a855f7);">m</div>
+                    <div>
+                        <div class="card-title">Mabl</div>
+                        <div class="card-subtitle">Auto-Healing · 低代码测试平台</div>
+                    </div>
+                </div>
+                <p class="card-desc">Mabl 是 AI 驱动的低代码测试平台，Auto-Healing 功能可在 UI 变化后自动修复测试。同时提供视觉变化检测和性能监控。</p>
+            </div>
+
+            <pre><code><span class="cm"># 安装 CLI</span>
+npm install -g @mablhq/mabl-cli
+mabl auth login
+
+<span class="cm"># 运行测试计划</span>
+mabl deployments create \
+  --environment-id ENV_ID \
+  --application-id APP_ID
+
+<span class="cm"># 运行特定标签测试</span>
+mabl deployments create \
+  --environment-id ENV_ID \
+  --labels <span class="str">"android,smoke"</span>
+
+<span class="cm"># 等待结果</span>
+mabl deployments await DEPLOYMENT_ID</code><span class="lang-label">bash</span></pre>
+        </section>
+
+        <!-- ==================== 其他工具简介 ==================== -->
+        <section id="ch7-autify">
+            <h3>7.3.3 Autify</h3>
+            <div class="tool-card">
+                <div class="card-header">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">A</div>
+                    <div>
+                        <div class="card-title">Autify</div>
+                        <div class="card-subtitle">无代码 · AI 自修复</div>
+                    </div>
+                </div>
+                <p class="card-desc">无代码 AI 测试平台，让非技术人员也能创建和维护自动化测试，AI 自修复能力在业界表现优异。</p>
+            </div>
+            <pre><code><span class="cm"># 安装 CLI</span>
+npm install -g @autifyhq/autify-cli
+autify configure --token YOUR_ACCESS_TOKEN
+
+<span class="cm"># 运行测试</span>
+autify mobile test-plan run \
+  --test-plan-id PLAN_ID \
+  --build-path /path/to/app.apk \
+  --wait</code><span class="lang-label">bash</span></pre>
+        </section>
+
         <!-- ==================== Sauce Labs ==================== -->
         <section id="ch7-saucelabs">
-            <h3>7.5 Sauce Labs</h3>
+            <h3>7.4 ☁️ 云测/全托管型</h3>
+            <h3>7.4.1 Sauce Labs</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #e11d48, #be123c);">S</div>
@@ -1638,32 +1728,8 @@ saucectl run
 saucectl run --suite <span class="str">"Android Smoke Tests"</span></code><span class="lang-label">bash</span></pre>
         </section>
 
-        <!-- ==================== 其他工具简介 ==================== -->
-        <section id="ch7-autify">
-            <h3>7.6 Autify</h3>
-            <div class="tool-card">
-                <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #2563eb, #3b82f6);">A</div>
-                    <div>
-                        <div class="card-title">Autify</div>
-                        <div class="card-subtitle">无代码 · AI 自修复</div>
-                    </div>
-                </div>
-                <p class="card-desc">无代码 AI 测试平台，让非技术人员也能创建和维护自动化测试，AI 自修复能力在业界表现优异。</p>
-            </div>
-            <pre><code><span class="cm"># 安装 CLI</span>
-npm install -g @autifyhq/autify-cli
-autify configure --token YOUR_ACCESS_TOKEN
-
-<span class="cm"># 运行测试</span>
-autify mobile test-plan run \
-  --test-plan-id PLAN_ID \
-  --build-path /path/to/app.apk \
-  --wait</code><span class="lang-label">bash</span></pre>
-        </section>
-
         <section id="ch7-qawolf">
-            <h3>7.7 QA Wolf</h3>
+            <h3>7.4.2 QA Wolf</h3>
             <div class="tool-card">
                 <div class="card-header">
                     <div class="card-icon" style="background: linear-gradient(135deg, #16a34a, #22c55e);">QA</div>
@@ -1678,71 +1744,6 @@ autify mobile test-plan run \
                 <div class="tip-title">工作流程</div>
                 <p>接入应用 → AI 分析结构 → 生成测试 → 人工审核 → 持续运行 → 结果通知 → 自动维护</p>
             </div>
-        </section>
-
-        <section id="ch7-virtuoso">
-            <h3>7.8 Virtuoso</h3>
-            <div class="tool-card">
-                <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #0891b2, #06b6d4);">V</div>
-                    <div>
-                        <div class="card-title">Virtuoso</div>
-                        <div class="card-subtitle">NLP 驱动 · 自然语言测试</div>
-                    </div>
-                </div>
-                <p class="card-desc">NLP 驱动的测试平台，用接近自然语言的方式编写测试。AI 理解测试意图，自动处理底层实现细节。</p>
-            </div>
-            <pre><code>Goal: Verify user login flow
-
-Steps:
-1. Navigate to the app
-2. Click "Login"
-3. Enter "testuser@example.com" into the email field
-4. Enter "TestPass123!" into the password field
-5. Click "Submit"
-6. Check that "Welcome back" is displayed
-7. Check that the user avatar is visible</code><span class="lang-label">NLP</span></pre>
-        </section>
-
-        <section id="ch7-kobiton">
-            <h3>7.9 Kobiton</h3>
-            <div class="tool-card">
-                <div class="card-header">
-                    <div class="card-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);">KB</div>
-                    <div>
-                        <div class="card-title">Kobiton</div>
-                        <div class="card-subtitle">AI 真机测试 · Scriptless</div>
-                    </div>
-                </div>
-                <p class="card-desc">AI 驱动的真机测试平台，Scriptless 测试功能可在真机上自动执行探索性测试。录制一次，AI 在多设备上自动适配重放。</p>
-            </div>
-            <pre><code><span class="cm"># kobiton_test.py</span>
-<span class="kw">from</span> appium <span class="kw">import</span> webdriver
-
-kobiton_caps = {
-    <span class="str">'sessionName'</span>: <span class="str">'Android AI Test'</span>,
-    <span class="str">'deviceGroup'</span>: <span class="str">'KOBITON'</span>,
-    <span class="str">'deviceName'</span>: <span class="str">'Pixel 6'</span>,
-    <span class="str">'platformName'</span>: <span class="str">'Android'</span>,
-    <span class="str">'platformVersion'</span>: <span class="str">'13'</span>,
-    <span class="str">'app'</span>: <span class="str">'kobiton-store:v1234'</span>,
-    <span class="str">'captureScreenshots'</span>: <span class="kw">True</span>
-}
-
-driver = webdriver.Remote(
-    <span class="str">'https://USER:KEY@api.kobiton.com/wd/hub'</span>,
-    kobiton_caps
-)
-
-driver.implicitly_wait(<span class="num">30</span>)
-driver.find_element_by_accessibility_id(<span class="str">'login_button'</span>).click()
-driver.find_element_by_accessibility_id(<span class="str">'username'</span>).send_keys(<span class="str">'testuser@example.com'</span>)
-driver.find_element_by_accessibility_id(<span class="str">'password'</span>).send_keys(<span class="str">'TestPass123!'</span>)
-driver.find_element_by_accessibility_id(<span class="str">'submit'</span>).click()
-
-welcome = driver.find_element_by_accessibility_id(<span class="str">'welcome_text'</span>)
-<span class="kw">assert</span> <span class="str">'欢迎'</span> <span class="kw">in</span> welcome.text
-driver.quit()</code><span class="lang-label">Python</span></pre>
         </section>
         <!-- ==================== 综合测试方案 ==================== -->
         <section id="ch8-testing-plan">
